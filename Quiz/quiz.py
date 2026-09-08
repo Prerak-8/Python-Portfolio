@@ -9,7 +9,7 @@ print(">>>>=======================<<<<\n")
 with open("Quiz/quiz_data.json", "r", encoding = "utf-8") as file:
     data = json.load(file)
 
-def quiz():
+def quiz_normal_mode():
     print("---- Select Category for quiz ----")
     print("1. General Knowledge")
     print("2. Movies")
@@ -31,6 +31,7 @@ def quiz():
     def quiz_category():
         questions_list = data[selected_category]
         random.shuffle(questions_list)
+        
         score = 0
         
         for item in questions_list:
@@ -114,6 +115,9 @@ def quiz():
         case _:
             print("Invalid option selected. Please select appropriate option.\n")
 
+def quiz_game_mode():
+    pass
+
 while True:
     print("~~~~ Quiz Mode ~~~~")
     print("1. Normal mode")
@@ -128,7 +132,7 @@ while True:
 
     match choice_quiz:
         case 1:
-            quiz()
+            quiz_normal_mode()
 
         case 2:
             pass
