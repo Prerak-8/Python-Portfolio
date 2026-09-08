@@ -1,0 +1,1372 @@
+{
+  "General Knowledge": [
+    {
+      "question": "Which logical fallacy means to attack the character of your opponent rather than their arguments?",
+      "correct_answer": "Ad hominem",
+      "incorrect_answers": [
+        "Post hoc ergo propter hoc",
+        "Tu quoque",
+        "Argumentum ad populum"
+      ]
+    },
+    {
+      "question": "Which river flows through the Scottish city of Glasgow?",
+      "correct_answer": "Clyde",
+      "incorrect_answers": [
+        "Tay",
+        "Dee",
+        "Tweed"
+      ]
+    },
+    {
+      "question": "Which Italian automobile manufacturer gained majority control of U.S. automobile manufacturer Chrysler in 2011?",
+      "correct_answer": "Fiat",
+      "incorrect_answers": [
+        "Maserati",
+        "Alfa Romeo",
+        "Ferrari"
+      ]
+    },
+    {
+      "question": "What is a dead mall?",
+      "correct_answer": "A mall with high vacancy rates or low consumer foot traffic",
+      "incorrect_answers": [
+        "A mall with no stores",
+        "A mall that has been condemned",
+        "A mall after business hours"
+      ]
+    },
+    {
+      "question": "What was Mountain Dew's original slogan?",
+      "correct_answer": "Yahoo! Mountain Dew... It'll tickle your innards!",
+      "incorrect_answers": [
+        "Give Me A Dew",
+        "Do The Dew",
+        "Get' that barefoot feelin' drinkin' Mountain Dew"
+      ]
+    },
+    {
+      "question": "The architect known as Le Corbusier was an important figure in what style of architecture?",
+      "correct_answer": "Modernism",
+      "incorrect_answers": [
+        "Neoclassical",
+        "Baroque",
+        "Gothic Revival"
+      ]
+    },
+    {
+      "question": "Scotch whisky and Drambuie make up which cocktail?",
+      "correct_answer": "Rusty Nail",
+      "incorrect_answers": [
+        "Screwdriver",
+        "Sex on the Beach",
+        "Manhattan"
+      ]
+    },
+    {
+      "question": "What is the name of the very first video uploaded to YouTube?",
+      "correct_answer": "Me at the zoo",
+      "incorrect_answers": [
+        "tribute",
+        "carrie rides a truck",
+        "Her new puppy from great grandpa vern."
+      ]
+    },
+    {
+      "question": "After how many years would you celebrate your crystal anniversary?",
+      "correct_answer": "15",
+      "incorrect_answers": [
+        "20",
+        "10",
+        "25"
+      ]
+    },
+    {
+      "question": "What is the Romanized Russian word for \"winter\"?",
+      "correct_answer": "Zima",
+      "incorrect_answers": [
+        "Leto",
+        "Vesna",
+        "Osen'"
+      ]
+    },
+    {
+      "question": "Rolex is a company that specializes in what type of product?",
+      "correct_answer": "Watches",
+      "incorrect_answers": [
+        "Cars",
+        "Computers",
+        "Sports equipment"
+      ]
+    },
+    {
+      "question": "What does a milliner make and sell?",
+      "correct_answer": "Hats",
+      "incorrect_answers": [
+        "Shoes",
+        "Belts",
+        "Shirts"
+      ]
+    },
+    {
+      "question": "What nation produces roughly 40% of the world's vanilla?",
+      "correct_answer": "Madagascar",
+      "incorrect_answers": [
+        "Indonesia",
+        "China",
+        "Mexico"
+      ]
+    },
+    {
+      "question": "What English word means to \"think deeply\"?",
+      "correct_answer": "Contemplate",
+      "incorrect_answers": [
+        "Confiscate",
+        "Constipate",
+        "Condensate"
+      ]
+    },
+    {
+      "question": "What was the name given to Japanese military dictators who ruled the country through the 12th and 19th Century?",
+      "correct_answer": "Shogun",
+      "incorrect_answers": [
+        "Ninja",
+        "Samurai",
+        "Shinobi"
+      ]
+    }
+  ],
+  "Film": [
+    {
+      "question": "In the 1971 film \"Willy Wonka & the Chocolate Factory\", who played Willy Wonka?",
+      "correct_answer": "Gene Wilder",
+      "incorrect_answers": [
+        "Shia LeBouf",
+        "Peter Ostrum",
+        "Johnny Depp"
+      ]
+    },
+    {
+      "question": "Who was the director of \"Scott Pilgrim vs. the World (2010)\"?",
+      "correct_answer": "Edgar Wright",
+      "incorrect_answers": [
+        "Phil Lord",
+        "Chris Miller",
+        "Seth Rogan"
+      ]
+    },
+    {
+      "question": "Which retired American football quarterback played himself in 'Ace Ventura: Pet Detective' and 'Little Nicky'?",
+      "correct_answer": "Dan Marino",
+      "incorrect_answers": [
+        "John Elway",
+        "Tom Brady",
+        "Joe Montana"
+      ]
+    },
+    {
+      "question": "Who did the score to the original Blade Runner?",
+      "correct_answer": "Vangelis",
+      "incorrect_answers": [
+        "Kitaro",
+        "Yanni",
+        "Enya"
+      ]
+    },
+    {
+      "question": "Darth Vader's famous reveal to Luke is iconic. But which of these is the right one?",
+      "correct_answer": "\"No. I am your father.\"",
+      "incorrect_answers": [
+        "\"Luke, I am your father.\"",
+        "\"You're wrong. I am your father.\"",
+        "\"The truth is that I am your father.\""
+      ]
+    },
+    {
+      "question": "What is the correct spelling of the protagonist of the book in The NeverEnding Story (1984)?",
+      "correct_answer": "Atreyu",
+      "incorrect_answers": [
+        "Atrayu",
+        "Atraiyu",
+        "Atraeyu"
+      ]
+    },
+    {
+      "question": "Who provided a majority of the songs and lyrics for \"Spirit: Stallion of the Cimarron\"?",
+      "correct_answer": "Bryan Adams",
+      "incorrect_answers": [
+        "Smash Mouth",
+        "Oasis",
+        "Air Supply"
+      ]
+    },
+    {
+      "question": "Which of the following movies was not based on a book?",
+      "correct_answer": "Citizen Kane",
+      "incorrect_answers": [
+        "The Godfather",
+        "Forrest Gump",
+        "Jurassic Park"
+      ]
+    },
+    {
+      "question": "Who directed the movie \"Alien\"?",
+      "correct_answer": "Ridley Scott",
+      "incorrect_answers": [
+        "Christopher Nolan",
+        "Michael Bay",
+        "James Cameron"
+      ]
+    },
+    {
+      "question": "In which African country was the 2006 film 'Blood Diamond' mostly set in?",
+      "correct_answer": "Sierra Leone",
+      "incorrect_answers": [
+        "Liberia",
+        "Burkina Faso",
+        "Central African Republic"
+      ]
+    },
+    {
+      "question": "Who voices the main character Blu in the 2011 animated film \"Rio\"?",
+      "correct_answer": "Jesse Eisenberg",
+      "incorrect_answers": [
+        "Michael Cera",
+        "Jonah Hill",
+        "Zach Galifianakis"
+      ]
+    },
+    {
+      "question": "Before getting the shotgun, what did the titular hobo in 'Hobo with a Shotgun' want to purchase?",
+      "correct_answer": "a lawnmower",
+      "incorrect_answers": [
+        "a revolver",
+        "a guitar",
+        "a suit"
+      ]
+    },
+    {
+      "question": "What year did the James Cameron film \"Titanic\" come out in theaters?",
+      "correct_answer": "1997",
+      "incorrect_answers": [
+        "1996",
+        "1998",
+        "1999"
+      ]
+    },
+    {
+      "question": "Which former Star Trek actor directed Three Men and a Baby (1987)?",
+      "correct_answer": "Leonard Nimoy",
+      "incorrect_answers": [
+        "William Shatner",
+        "George Takei",
+        "James Doohan"
+      ]
+    },
+    {
+      "question": "Which actor and martial artist starred as Colonel Guile in the 1994 action film adaptation of Street Fighter?",
+      "correct_answer": "Jean-Claude Van Damme",
+      "incorrect_answers": [
+        "Chuck Norris",
+        "Steven Seagal",
+        "Scott Adkins"
+      ]
+    }
+  ],
+  "Television": [
+    {
+      "question": "Who co-founded the YouTube Let's Play channel \"Game Grumps\" alongside Newgrounds animator Egoraptor?",
+      "correct_answer": "JonTron",
+      "incorrect_answers": [
+        "Pewdiepie",
+        "Tobuscus",
+        "Markiplier"
+      ]
+    },
+    {
+      "question": "What does Bart sell his soul for in The Simpsons episode 'Bart Sells His Soul'?",
+      "correct_answer": "$5",
+      "incorrect_answers": [
+        "A Copy of Bonestorm 2",
+        "$100",
+        "A Giant Gobstopper"
+      ]
+    },
+    {
+      "question": "Which of the following is rude and dishonorable by Klingon standards?",
+      "correct_answer": "Taking his D'k tahg",
+      "incorrect_answers": [
+        "Insulting and laughing at him at the dinner table",
+        "Reaching over and taking his meal",
+        "Punching him and taking his ship station position"
+      ]
+    },
+    {
+      "question": "Dee from \"It's Always Sunny in Philadelphia\" has dated all of the following guys EXCEPT",
+      "correct_answer": "Matthew \"Rickety Cricket\" Mara",
+      "incorrect_answers": [
+        "Colin the Thief",
+        "Ben the Soldier",
+        "Kevin Gallagher aka Lil' Kevin"
+      ]
+    },
+    {
+      "question": "What is the name of the \"Flash\" and \"Arrow\" spinoff featuring a team of characters that have appeared on both shows?",
+      "correct_answer": "Legends of Tomorrow",
+      "incorrect_answers": [
+        "Heroes of Tomorrow",
+        "The Justice Society of America",
+        "The Justice Society"
+      ]
+    },
+    {
+      "question": "Which character does voice actress Tara Strong NOT voice?",
+      "correct_answer": "Bubbles (2016)",
+      "incorrect_answers": [
+        "Twilight Sparkle",
+        "Timmy Turner",
+        "Harley Quinn"
+      ]
+    },
+    {
+      "question": "Which of the following was not an actor/actress on the American television show \"Saturday Night Live\" in Season 42?",
+      "correct_answer": "Tina Fey",
+      "incorrect_answers": [
+        "Mikey Day",
+        "Kate McKinnon",
+        "Sasheer Zamata"
+      ]
+    },
+    {
+      "question": "Out of the 3 Tots in Tots TV, who speaks French in the UK Version and Spanish in the US Version?",
+      "correct_answer": "Tilly",
+      "incorrect_answers": [
+        "Tom",
+        "Tiny",
+        "None of the Above"
+      ]
+    },
+    {
+      "question": "In the Black Mirror episode \"Bandersnatch\", PAC-MAN stands for:",
+      "correct_answer": "Program And Control Man",
+      "incorrect_answers": [
+        "Postgraduate Applications Centre Man",
+        "Political Action Committee Man",
+        "Physics & Astronomy Classification Man"
+      ]
+    },
+    {
+      "question": "This composer worked on the 2003 TV series Battlestar Galactica.",
+      "correct_answer": "Bear McCreary",
+      "incorrect_answers": [
+        "Ramin Djawadi",
+        "Jeremy Soule",
+        "Harry Gregson-Williams"
+      ]
+    },
+    {
+      "question": "In the episode of SpongeBob SquarePants, \"Survival of the Idiots\", SpongeBob called Patrick which nickname?",
+      "correct_answer": "Pinhead",
+      "incorrect_answers": [
+        "Starfish",
+        "Larry",
+        "Dirty Dan"
+      ]
+    },
+    {
+      "question": "In which year did the British television series \"The Bill\" end?",
+      "correct_answer": "2010",
+      "incorrect_answers": [
+        "2001",
+        "2007",
+        "2012"
+      ]
+    },
+    {
+      "question": "What year was Netflix founded?",
+      "correct_answer": "1997",
+      "incorrect_answers": [
+        "1999",
+        "2004",
+        "2001"
+      ]
+    },
+    {
+      "question": "In \"Breaking Bad,\" which main character was planned to be killed in Season 1 but wasn't because the show creator liked the actor?",
+      "correct_answer": "Jesse Pinkman",
+      "incorrect_answers": [
+        "Saul Goodman",
+        "Gus Fring",
+        "Hank Schrader"
+      ]
+    },
+    {
+      "question": "In the show \"The Office\" who does Michael Scott eventually end up with?",
+      "correct_answer": "Holly Flax",
+      "incorrect_answers": [
+        "Angela Martin",
+        "Jan Levinson",
+        "Pam Beesly"
+      ]
+    }
+  ],
+  "Video Games": [
+    {
+      "question": "In the Half-Life universe, the Black Mesa Research Facility is located in which US state?",
+      "correct_answer": "New Mexico",
+      "incorrect_answers": [
+        "Nevada",
+        "Arizona",
+        "Wyoming"
+      ]
+    },
+    {
+      "question": "What numbers did Sayaka Maizono write on the wall in Dangan Ronpa Trigger Happy Havoc?",
+      "correct_answer": "11037",
+      "incorrect_answers": [
+        "4, 8, 15, 16, 23, 42",
+        "55730",
+        "3, 9, 11, 12, 15, 17,"
+      ]
+    },
+    {
+      "question": "In Dota 2, what is Earthshaker's real name?",
+      "correct_answer": "Raigor Stonehoof",
+      "incorrect_answers": [
+        "Banehallow Ambry",
+        "Carl",
+        "Barathrum"
+      ]
+    },
+    {
+      "question": "Which of the following Pokémon games released first?",
+      "correct_answer": "Pokémon Crystal",
+      "incorrect_answers": [
+        "Pokémon Platinum",
+        "Pokémon FireRed",
+        "Pokémon Black"
+      ]
+    },
+    {
+      "question": "Who is the main character of \"Metal Gear Solid 3\"?",
+      "correct_answer": "Naked Snake",
+      "incorrect_answers": [
+        "Solid Snake",
+        "Liquid Snake",
+        "Venom Snake"
+      ]
+    },
+    {
+      "question": "What happened to Half-Life 2 prior to its release, which resulted in Valve starting over the development of the game?",
+      "correct_answer": "The source code got leaked",
+      "incorrect_answers": [
+        "They weren't satisfied with the result",
+        "The story was not good enough",
+        "Way too many bugs to be fixed"
+      ]
+    },
+    {
+      "question": "What is the name of Cream the Rabbit's mom in the \"Sonic the Hedgehog\" series?",
+      "correct_answer": "Vanilla",
+      "incorrect_answers": [
+        "Peach",
+        "Strawberry",
+        "Mint"
+      ]
+    },
+    {
+      "question": "Which of these is not one of Dracula's relics found in the video game \"Castlevania II: Simon's Quest\"?",
+      "correct_answer": "The Tooth",
+      "incorrect_answers": [
+        "The Nail",
+        "The Eyeball",
+        "The Rib Bone"
+      ]
+    },
+    {
+      "question": "Which one of these was not a member of the Fiendish Five in the game Sly Cooper and the Thievius Raccoonus?",
+      "correct_answer": "Dimitri Lousteau",
+      "incorrect_answers": [
+        "Mz. Ruby",
+        "Muggshot",
+        "Clockwerk"
+      ]
+    },
+    {
+      "question": "In the game Minecraft, how many iron ingots are required to make an iron golem?",
+      "correct_answer": "36",
+      "incorrect_answers": [
+        "40",
+        "32",
+        "46"
+      ]
+    },
+    {
+      "question": "In \"Call of Duty: Black Ops III\" Zombies, what does completing all the main easter eggs reward you with?",
+      "correct_answer": "1,000,000 XP",
+      "incorrect_answers": [
+        "Juggernog at the start of each game",
+        "50 Liquid Diviniums",
+        "All three options."
+      ]
+    },
+    {
+      "question": "The protagonist in the game \"Cave Story\" is named",
+      "correct_answer": "Quote",
+      "incorrect_answers": [
+        "Kazuma",
+        "Curly",
+        "Arthur"
+      ]
+    },
+    {
+      "question": "What is the name of the protagonist's first Persona in \"Persona 5\"?",
+      "correct_answer": "Arsene",
+      "incorrect_answers": [
+        "Mara",
+        "Izanagi",
+        "Sandaphlon"
+      ]
+    },
+    {
+      "question": "What is the name of the only female \"Original Four\" Kerbal in Kerbal Space Program?",
+      "correct_answer": "Valentina Kerman",
+      "incorrect_answers": [
+        "Emiko Kerman",
+        "Samantha Kerman",
+        "Catmund Kerman"
+      ]
+    },
+    {
+      "question": "Which country is featured in Ace Combat 5: The Unsung War?",
+      "correct_answer": "Osea",
+      "incorrect_answers": [
+        "Aurelia",
+        "Australia",
+        "Japan"
+      ]
+    }
+  ],
+  "Geography": [
+    {
+      "question": "The land mass of modern-day Turkey is called what?",
+      "correct_answer": "Anatolia",
+      "incorrect_answers": [
+        "Ismuth of Ottoma",
+        "Ottoma",
+        "Ismuth of Anatolia"
+      ]
+    },
+    {
+      "question": "How many independent countries are there within the continent of South America?",
+      "correct_answer": "12",
+      "incorrect_answers": [
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "question": "Where is the world's oldest still operational space launch facility located?",
+      "correct_answer": "Kazakhstan",
+      "incorrect_answers": [
+        "Russia",
+        "Iran",
+        "United States"
+      ]
+    },
+    {
+      "question": "What are the four corner states of the US?",
+      "correct_answer": "Utah, Colorado, Arizona, New Mexico",
+      "incorrect_answers": [
+        "Oregon, Idaho, Nevada, Utah",
+        "Kansas, Oklahoma, Arkansas, Louisiana",
+        "South Dakota, Minnesota, Nebraska, Iowa"
+      ]
+    },
+    {
+      "question": "What is the fifth largest country by area?",
+      "correct_answer": "Brazil",
+      "incorrect_answers": [
+        "United States",
+        "Australia",
+        "India"
+      ]
+    },
+    {
+      "question": "How many countries make up the United Kingdom?",
+      "correct_answer": "Four",
+      "incorrect_answers": [
+        "Two",
+        "Three",
+        "One"
+      ]
+    },
+    {
+      "question": "Which two modern-day countries used to be known as the region of Rhodesia between the 1890s and 1980?",
+      "correct_answer": "Zambia & Zimbabwe",
+      "incorrect_answers": [
+        "Togo & Benin",
+        "Lesotho & Swaziland",
+        "Rwanda & Burundi"
+      ]
+    },
+    {
+      "question": "Where are the Nazca Lines located?",
+      "correct_answer": "Peru",
+      "incorrect_answers": [
+        "Brazil",
+        "Colombia",
+        "Ecuador"
+      ]
+    },
+    {
+      "question": "In which English county is Stonehenge?",
+      "correct_answer": "Wiltshire",
+      "incorrect_answers": [
+        "Somerset",
+        "Cumbria",
+        "Herefordshire"
+      ]
+    },
+    {
+      "question": "The Japanese district Akihabara is also known by what nickname?",
+      "correct_answer": "Electric Town",
+      "incorrect_answers": [
+        "Moon Walk River",
+        "Otaku Central",
+        "Big Eyes"
+      ]
+    },
+    {
+      "question": "On a London Underground map, what colour is the Circle Line?",
+      "correct_answer": "Yellow",
+      "incorrect_answers": [
+        "Red",
+        "Blue",
+        "Green"
+      ]
+    },
+    {
+      "question": "Which of the following countries is an island?",
+      "correct_answer": "Cyprus",
+      "incorrect_answers": [
+        "Azerbaijan",
+        "El Salvador",
+        "Djibouti"
+      ]
+    },
+    {
+      "question": "Which of these countries is located the farthest away from the South China Sea?",
+      "correct_answer": "Bangladesh",
+      "incorrect_answers": [
+        "Malaysia",
+        "Vietnam",
+        "Philippines"
+      ]
+    },
+    {
+      "question": "The World Health Organization headquarters is located in which European country?",
+      "correct_answer": "Switzerland",
+      "incorrect_answers": [
+        "United Kingdom",
+        "France",
+        "Belgium"
+      ]
+    },
+    {
+      "question": "The Pyrenees mountains are located on the border of which two countries?",
+      "correct_answer": "France and Spain",
+      "incorrect_answers": [
+        "Italy and Switzerland",
+        "Norway and Sweden",
+        "Russia and Ukraine"
+      ]
+    }
+  ],
+  "Vehicles": [
+    {
+      "question": "Which of the following vehicles featured a full glass roof at base model?",
+      "correct_answer": "Renault Avantime",
+      "incorrect_answers": [
+        "Chevy Volt",
+        "Mercedes-Benz A-Class",
+        "Honda Odyssey"
+      ]
+    },
+    {
+      "question": "When was Tesla founded?",
+      "correct_answer": "2003",
+      "incorrect_answers": [
+        "2008",
+        "2005",
+        "2007"
+      ]
+    },
+    {
+      "question": "Which car manufacturer created the \"Aventador\"?",
+      "correct_answer": "Lamborghini",
+      "incorrect_answers": [
+        "Ferrari",
+        "Pagani",
+        "Bugatti"
+      ]
+    },
+    {
+      "question": "What was the first vehicle that came with air conditioning as a factory standard?",
+      "correct_answer": "Packard",
+      "incorrect_answers": [
+        "Tucker",
+        "Ford",
+        "Hudson"
+      ]
+    },
+    {
+      "question": "What was the aircraft registration for the last Concorde built?",
+      "correct_answer": "G-BOAF",
+      "incorrect_answers": [
+        "F-BTSC",
+        "G-BOAC",
+        "F-BVFF"
+      ]
+    },
+    {
+      "question": "What part of an automobile engine uses lobes to open and close intake and exhaust valves, and allows an air/fuel mixture into the engine?",
+      "correct_answer": "Camshaft",
+      "incorrect_answers": [
+        "Piston",
+        "Drive shaft",
+        "Crankshaft"
+      ]
+    },
+    {
+      "question": "Which one is NOT the function of engine oil in car engines?",
+      "correct_answer": "Combustion",
+      "incorrect_answers": [
+        "Lubrication",
+        "Cooling",
+        "Reduce corrosion"
+      ]
+    },
+    {
+      "question": "What do the 4 Rings in Audi's Logo represent?",
+      "correct_answer": "Previously independent automobile manufacturers",
+      "incorrect_answers": [
+        "States in which Audi makes the most sales",
+        "Main cities vital to Audi",
+        "Countries in which Audi makes the most sales"
+      ]
+    },
+    {
+      "question": "Which of the following car models has been badge-engineered (rebadged) the most?",
+      "correct_answer": "Isuzu Trooper",
+      "incorrect_answers": [
+        "Holden Monaro",
+        "Suzuki Swift",
+        "Chevy Camaro"
+      ]
+    },
+    {
+      "question": "What country is the Hussarya supercar, made by the car manufacturer \"Arrinera\", assembled in?",
+      "correct_answer": "Poland",
+      "incorrect_answers": [
+        "China",
+        "Sweden",
+        "Italy"
+      ]
+    },
+    {
+      "question": "Which of the following passenger jets is the longest?",
+      "correct_answer": "Boeing 747-8",
+      "incorrect_answers": [
+        "Airbus A350-1000",
+        "Airbus A330-200",
+        "Boeing 787-10"
+      ]
+    },
+    {
+      "question": "Which car brand does NOT belong to General Motors?",
+      "correct_answer": "Ford",
+      "incorrect_answers": [
+        "Buick",
+        "Cadillac",
+        "Chevrolet"
+      ]
+    },
+    {
+      "question": "The British Rail Class 700, Class 707, and Class 717 are part of what train family?",
+      "correct_answer": "Desiro City",
+      "incorrect_answers": [
+        "Networker",
+        "Aventra",
+        "Electrostar"
+      ]
+    },
+    {
+      "question": "Complete the following analogy: Audi is to Volkswagen as Infiniti is to ?",
+      "correct_answer": "Nissan",
+      "incorrect_answers": [
+        "Honda",
+        "Hyundai",
+        "Subaru"
+      ]
+    },
+    {
+      "question": "Enzo Ferrari was originally an auto racer for what manufacturer before founding his own car company?",
+      "correct_answer": "Alfa Romeo",
+      "incorrect_answers": [
+        "Auto Union",
+        "Mercedes Benz",
+        "Bentley"
+      ]
+    }
+  ],
+  "Celebrities": [
+    {
+      "question": "Where was Kanye West born?",
+      "correct_answer": "Atlanta, Georgia",
+      "incorrect_answers": [
+        "Chicago, Illinois",
+        "Los Angeles, California",
+        "Detroit, Michigan"
+      ]
+    },
+    {
+      "question": "What is generally considered to be William Shakespeare's birth date?",
+      "correct_answer": "April 23rd, 1564",
+      "incorrect_answers": [
+        "July 4th, 1409",
+        "September 29th, 1699",
+        "December 1st, 1750"
+      ]
+    },
+    {
+      "question": "Donald J. Trump's Middle Name is...",
+      "correct_answer": "John",
+      "incorrect_answers": [
+        "Jeff",
+        "Jerald",
+        "Jason"
+      ]
+    },
+    {
+      "question": "Which American celebrity died in 1977 playing golf in La Moraleja, Madrid?",
+      "correct_answer": "Bing Crosby",
+      "incorrect_answers": [
+        "Elvis Presley",
+        "Charlie Chaplin",
+        "Groucho Marx"
+      ]
+    },
+    {
+      "question": "Paul McCartney has always used his middle name. What is his real first name?",
+      "correct_answer": "James",
+      "incorrect_answers": [
+        "John",
+        "Jack",
+        "Justin"
+      ]
+    },
+    {
+      "question": "Which actress's real name was Frances Ethel Gumm?",
+      "correct_answer": "Judy Garland",
+      "incorrect_answers": [
+        "Doris Day",
+        "Julie Andrews",
+        "Marilyn Monroe"
+      ]
+    },
+    {
+      "question": "What year did radio icon Howard Stern start a job at radio station WNBC?",
+      "correct_answer": "1982",
+      "incorrect_answers": [
+        "1985",
+        "1984",
+        "1995"
+      ]
+    },
+    {
+      "question": "What was the name of Marilyn Monroe's first husband?",
+      "correct_answer": "James Dougherty",
+      "incorrect_answers": [
+        "Joe Dimaggio",
+        "Kirk Douglas",
+        "Arthur Miller"
+      ]
+    },
+    {
+      "question": "What year was O.J. Simpson acquitted of his murder charges?",
+      "correct_answer": "1995",
+      "incorrect_answers": [
+        "1992",
+        "1996",
+        "1991"
+      ]
+    },
+    {
+      "question": "What is Doug Walker's YouTube name?",
+      "correct_answer": "The Nostalgia Critic",
+      "incorrect_answers": [
+        "The Angry Video Game Nerd",
+        "AngryJoeShow",
+        "The Cinema Snob"
+      ]
+    },
+    {
+      "question": "Which radio personality calls himself \"The King of All Media\"?",
+      "correct_answer": "Howard Stern",
+      "incorrect_answers": [
+        "Rush Limbaugh",
+        "Pete Tong",
+        "Ryan Seacrest"
+      ]
+    },
+    {
+      "question": "Which famous New York Yankees outfielder did Marilyn Monroe marry?",
+      "correct_answer": "Joe DiMaggio",
+      "incorrect_answers": [
+        "Tino Martinez",
+        "Babe Ruth",
+        "Mason Williams"
+      ]
+    },
+    {
+      "question": "Nikki Diamond portrayed which Gladiator in the 1992 TV show \"Gladiators\"?",
+      "correct_answer": "Scorpio",
+      "incorrect_answers": [
+        "Jet",
+        "Nightshade",
+        "Falcon"
+      ]
+    },
+    {
+      "question": "How old was Muhammad Ali when he died?",
+      "correct_answer": "74",
+      "incorrect_answers": [
+        "61",
+        "He's still alive",
+        "56"
+      ]
+    },
+    {
+      "question": "What is the real name of \"moot\", founder of the imageboard 4chan?",
+      "correct_answer": "Christopher Poole",
+      "incorrect_answers": [
+        "Mark Zuckerberg",
+        "Allison Harvard",
+        "Catie Wayne"
+      ]
+    }
+  ],
+  "Anime & Manga": [
+    {
+      "question": "In \"To Love-Ru\", who is the first to hear of Yami's past from her?",
+      "correct_answer": "Rito",
+      "incorrect_answers": [
+        "Mikan",
+        "Lala",
+        "Haruna"
+      ]
+    },
+    {
+      "question": "In the \"Sailor Moon\" series, what is Sailor Jupiter's civilian name?",
+      "correct_answer": "Makoto Kino",
+      "incorrect_answers": [
+        "Minako Aino",
+        "Usagi Tsukino",
+        "Rei Hino"
+      ]
+    },
+    {
+      "question": "In \"Little Witch Academia\", what is Shiny Chariot's alias at Luna Nova Academy?",
+      "correct_answer": "Ursula Callistis",
+      "incorrect_answers": [
+        "Croix Meridies",
+        "Miranda Holbrook",
+        "Anne Finnelan"
+      ]
+    },
+    {
+      "question": "Which of the following films was NOT directed by Hayao Miyazaki?",
+      "correct_answer": "Wolf Children",
+      "incorrect_answers": [
+        "Princess Mononoke",
+        "Spirited Away",
+        "Kiki's Delivery Service"
+      ]
+    },
+    {
+      "question": "What colour hair does the main character of the Yu-Gi-Oh! original anime series have?",
+      "correct_answer": "Red, black and yellow",
+      "incorrect_answers": [
+        "Red, yellow and green",
+        "Red, black and green",
+        "Red, purple and blue"
+      ]
+    },
+    {
+      "question": "In \"Love Live: School Idol Project\" what pseudonym does Kotori Minami use in her job as a maid?",
+      "correct_answer": "Minalinsky",
+      "incorrect_answers": [
+        "Stanoytchev",
+        "Kuznetsov",
+        "Aqours"
+      ]
+    },
+    {
+      "question": "Which animation studio animated the 2016 anime \"Mob Psycho 100\"?",
+      "correct_answer": "Bones",
+      "incorrect_answers": [
+        "A-1 Pictures",
+        "Shaft",
+        "Madhouse"
+      ]
+    },
+    {
+      "question": "When was the first episode of Soul Eater released?",
+      "correct_answer": "2008",
+      "incorrect_answers": [
+        "2003",
+        "2005",
+        "2011"
+      ]
+    },
+    {
+      "question": "The main antagonist of the second part of JoJo's Bizarre Adventure is which of the following?",
+      "correct_answer": "Kars",
+      "incorrect_answers": [
+        "Erina Joestar",
+        "Santana",
+        "Wired Beck"
+      ]
+    },
+    {
+      "question": "Krusty is the guild master of which guild in \"Log Horizon\"?",
+      "correct_answer": "D. D. D",
+      "incorrect_answers": [
+        "Silver Sword",
+        "West Wind Brigade",
+        "Oceanic Systems (Marine Agency)"
+      ]
+    },
+    {
+      "question": "Which one of these Manga titles was not created by Urasawa Naoki?",
+      "correct_answer": "My Father's Journal",
+      "incorrect_answers": [
+        "Billy Bat",
+        "20th Century Boys",
+        "Monster"
+      ]
+    },
+    {
+      "question": "How does the character Dragowizard, Qinus Axia's from the anime \"Buddyfight\" differ between the Japanese and English dubs?",
+      "correct_answer": "Different Gender",
+      "incorrect_answers": [
+        "Different Body Proportions",
+        "Different Backstory",
+        "Different Appearance"
+      ]
+    },
+    {
+      "question": "What year did the anime \"Himouto! Umaru-chan\" air?",
+      "correct_answer": "2015",
+      "incorrect_answers": [
+        "2014",
+        "2012",
+        "2013"
+      ]
+    },
+    {
+      "question": "What is the name of the protagonist of the 2017 anime \"Land of the Lustrous\"?",
+      "correct_answer": "Phosphophyllite",
+      "incorrect_answers": [
+        "Watermelon Tourmaline",
+        "Cinnabar",
+        "Padparadscha"
+      ]
+    },
+    {
+      "question": "In the 2011 TV anime series, \"THE IDOLMASTER\", what was the name of Iori's stuffed toy bunny?",
+      "correct_answer": "Charles",
+      "incorrect_answers": [
+        "Bubsy",
+        "Kero",
+        "Usagi"
+      ]
+    }
+  ],
+  "Cartoons & Animation": [
+    {
+      "question": "What is the name of Sid's dog in \"Toy Story\"?",
+      "correct_answer": "Scud",
+      "incorrect_answers": [
+        "Buster",
+        "Whiskers",
+        "Mr. Jones"
+      ]
+    },
+    {
+      "question": "In \"My Little Pony: Friendship is Magic\", which of these ponies represents the quality of honesty?",
+      "correct_answer": "Applejack",
+      "incorrect_answers": [
+        "Twilight Sparkle",
+        "Pinkie Pie",
+        "Rarity"
+      ]
+    },
+    {
+      "question": "What is Dipper's real name from \"Gravity Falls\"?",
+      "correct_answer": "Mason Pines",
+      "incorrect_answers": [
+        "Mable Pines",
+        "Jason Pines",
+        "Mark Pines"
+      ]
+    },
+    {
+      "question": "In \"SpongeBob SquarePants\", what is the name of Sandy Cheek's place of residence?",
+      "correct_answer": "Sandy's Treedome",
+      "incorrect_answers": [
+        "\"The Dome\"",
+        "Sandy's Bubble",
+        "Aquatic Research Centre"
+      ]
+    },
+    {
+      "question": "Which \"Toy Story\" character was voiced by Don Rickles?",
+      "correct_answer": "Mr. Potato Head",
+      "incorrect_answers": [
+        "Slinky Dog",
+        "Hamm",
+        "Rex"
+      ]
+    },
+    {
+      "question": "Which one of these cartoon characters is NOT voiced by Rob Paulsen?",
+      "correct_answer": "Max Tennyson (Ben 10)",
+      "incorrect_answers": [
+        "Carl Wheezer (Jimmy Neutron)",
+        "Yakko Warner (Animaniacs)",
+        "The Mask (The Mask, TV Series)"
+      ]
+    },
+    {
+      "question": "Nickelodeon is owned by what parent company?",
+      "correct_answer": "Viacom",
+      "incorrect_answers": [
+        "CBS",
+        "FOX",
+        "ABC"
+      ]
+    },
+    {
+      "question": "Which Sanrio character was introduced in 1996?",
+      "correct_answer": "Pompompurin",
+      "incorrect_answers": [
+        "My Melody",
+        "Badtz-Maru",
+        "Kerropi"
+      ]
+    },
+    {
+      "question": "The character White Diamond from Steven Universe, is voiced by who?",
+      "correct_answer": "Christine Ebersole",
+      "incorrect_answers": [
+        "Ellen McLain",
+        "Aly Michalka",
+        "Rihanna"
+      ]
+    },
+    {
+      "question": "Which city did Anger berate for ruining pizza in \"Inside Out\"?",
+      "correct_answer": "San Francisco",
+      "incorrect_answers": [
+        "Minnesota",
+        "Washington",
+        "California"
+      ]
+    },
+    {
+      "question": "In the show \"Fat Albert and the Cosby Kids\", what is the name of the characters' fictional gang?",
+      "correct_answer": "The Junkyard Gang",
+      "incorrect_answers": [
+        "The Trash Troupe",
+        "The Scrapyard Seven",
+        "The Rotten Posse"
+      ]
+    },
+    {
+      "question": "What is the name of the Alligator that The Simpsons \"killed\" in the episode \"Kill The Alligator and Run\"?",
+      "correct_answer": "Captain Jack",
+      "incorrect_answers": [
+        "Captain Jake",
+        "Captain Hector",
+        "Captain Flynn"
+      ]
+    },
+    {
+      "question": "In what year did the anime adaptation of \"March Comes In Like A Lion\" air?",
+      "correct_answer": "2016",
+      "incorrect_answers": [
+        "2017",
+        "2018",
+        "2015"
+      ]
+    },
+    {
+      "question": "Which singer provided the voice of Metroid's Mother Brain in the animated series \"Captain N: The Game Master\"?",
+      "correct_answer": "Levi Stubbs",
+      "incorrect_answers": [
+        "Freddie Mercury",
+        "Janet Jackson",
+        "Joan Jett"
+      ]
+    },
+    {
+      "question": "What animated internet character is known to answer emails with his boxing gloves?",
+      "correct_answer": "Strong Bad",
+      "incorrect_answers": [
+        "Strong Sad",
+        "Strong Mad",
+        "Strong Glad"
+      ]
+    }
+  ],
+  "Mythology": [
+    {
+      "question": "The Hippogriff, not to be confused with the Griffon, is a magical creature with the front half of an eagle, and the back half of what?",
+      "correct_answer": "A Horse",
+      "incorrect_answers": [
+        "A Dragon",
+        "A Tiger",
+        "A Lion"
+      ]
+    },
+    {
+      "question": "In African mythology, Anansi is a trickster and storyteller who takes the shape of which animal?",
+      "correct_answer": "Spider",
+      "incorrect_answers": [
+        "Wild dog",
+        "Monkey",
+        "Crocodile"
+      ]
+    },
+    {
+      "question": "Who is the god of war in Polynesian mythology?",
+      "correct_answer": "'Oro",
+      "incorrect_answers": [
+        "Hina",
+        "Kohara",
+        "Māui"
+      ]
+    },
+    {
+      "question": "According to Japanese folklore, what is the favorite food of the Kappa.",
+      "correct_answer": "Cucumbers",
+      "incorrect_answers": [
+        "Kabocha",
+        "Nasu",
+        "Soba"
+      ]
+    },
+    {
+      "question": "What is the name of the Greek god of blacksmiths?",
+      "correct_answer": "Hephaestus",
+      "incorrect_answers": [
+        "Dyntos",
+        "Vulcan",
+        "Artagatus"
+      ]
+    },
+    {
+      "question": "In Greek Mythology, who killed Achilles?",
+      "correct_answer": "Paris",
+      "incorrect_answers": [
+        "Hector",
+        "Helen",
+        "Pericles"
+      ]
+    },
+    {
+      "question": "According to the Egyptian Myth of Osiris, who murdered Osiris?",
+      "correct_answer": "Set",
+      "incorrect_answers": [
+        "Horus",
+        "Ra",
+        "Anhur"
+      ]
+    },
+    {
+      "question": "In Norse Mythology, what is the name of the symbol commonly referred to as the \"Tree of Life\"?",
+      "correct_answer": "Yggdrasil",
+      "incorrect_answers": [
+        "Ymir",
+        "Tree of the Earth",
+        "Odin's Roots"
+      ]
+    },
+    {
+      "question": "What is the name of the Greek god of peaceful deaths?",
+      "correct_answer": "Thanatos",
+      "incorrect_answers": [
+        "Tartarus",
+        "Hades",
+        "Moros"
+      ]
+    },
+    {
+      "question": "What is the name of the first human being in Norse mythology?",
+      "correct_answer": "Ask",
+      "incorrect_answers": [
+        "Asmund",
+        "Ake",
+        "Asger"
+      ]
+    },
+    {
+      "question": "The Norse god Odin has two pet crows named \"Huginn\" and \"Muninn\". What do their names mean?",
+      "correct_answer": "Thought & Memory",
+      "incorrect_answers": [
+        "Power & Peace",
+        "War & Learning",
+        "Sleeping & Waking"
+      ]
+    },
+    {
+      "question": "Who was the Roman god of fire?",
+      "correct_answer": "Vulcan",
+      "incorrect_answers": [
+        "Apollo",
+        "Jupiter",
+        "Mercury"
+      ]
+    },
+    {
+      "question": "Which Greek god/goddess tossed a golden apple with the words \"for the fairest\" into the middle of the feast of the gods?",
+      "correct_answer": "Eris",
+      "incorrect_answers": [
+        "Hades",
+        "Ares",
+        "Artemis"
+      ]
+    },
+    {
+      "question": "In Norse Mythology, Baldr was killed by Loki with a magical spear made from what plant?",
+      "correct_answer": "Mistletoe",
+      "incorrect_answers": [
+        "Wolf's Bane",
+        "Buckthorn",
+        "Hemlock"
+      ]
+    },
+    {
+      "question": "What is Hera the goddess of?",
+      "correct_answer": "Marriage",
+      "incorrect_answers": [
+        "Agriculture",
+        "Sea",
+        "War"
+      ]
+    }
+  ]
+}
