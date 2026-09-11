@@ -31,50 +31,50 @@ def quiz_normal_mode():
     else:
         match choice_quiz_category:
             case 1:
-                selected_category = "General Knowledge"
-                normal_quiz(selected_category)
+                category = "General Knowledge"
+                normal_quiz(category)
                 
             case 2:
-                selected_category = "Film"
-                normal_quiz(selected_category)
+                category = "Film"
+                normal_quiz(category)
 
             case 3:
-                selected_category = "Television"
-                normal_quiz(selected_category)
+                category = "Television"
+                normal_quiz(category)
 
             case 4:
-                selected_category = "Video Games"
-                normal_quiz(selected_category)
+                category = "Video Games"
+                normal_quiz(category)
 
             case 5:
-                selected_category = "Geography"
-                normal_quiz(selected_category)
+                category = "Geography"
+                normal_quiz(category)
 
             case 6:
-                selected_category = "Vehicles"
-                normal_quiz(selected_category)
+                category = "Vehicles"
+                normal_quiz(category)
 
             case 7:
-                selected_category = "Celebrities"
-                normal_quiz(selected_category)
+                category = "Celebrities"
+                normal_quiz(category)
 
             case 8:
-                selected_category = "Anime & Manga"
-                normal_quiz(selected_category)
+                category = "Anime & Manga"
+                normal_quiz(category)
 
             case 9:
-                selected_category = "Cartoons & Animation"
-                normal_quiz(selected_category)
+                category = "Cartoons & Animation"
+                normal_quiz(category)
 
             case 10:
-                selected_category = "Mythology"
-                normal_quiz(selected_category)
+                category = "Mythology"
+                normal_quiz(category)
                 
             case _:
                 print("Invalid option selected. Please select appropriate option.\n")
 
-def normal_quiz(selected_category):
-        questions_list = data[selected_category]
+def normal_quiz(category):
+        questions_list = data[category]
         random.shuffle(questions_list)
         score = 0
         
@@ -115,7 +115,7 @@ def normal_quiz(selected_category):
         print("=== Quiz results ===\n")
         print("Total correct answers:", score, "\n")
 
-def game_quiz_menu():
+def game_quiz_menu(difficulty):
     print("---- Select Category for quiz ----")
     print("1. General Knowledge")
     print("2. Movies")
@@ -137,44 +137,44 @@ def game_quiz_menu():
     else:
         match choice_quiz_category:
             case 1:
-                selected_category = "General Knowledge"
-                game_quiz(selected_category)
+                category = "General Knowledge"
+                game_quiz(category, difficulty)
                 
             case 2:
-                selected_category = "Film"
-                game_quiz(selected_category)
+                category = "Film"
+                game_quiz(category, difficulty)
 
             case 3:
-                selected_category = "Television"
-                game_quiz(selected_category)
+                category = "Television"
+                game_quiz(category, difficulty)
 
             case 4:
-                selected_category = "Video Games"
-                game_quiz(selected_category)
+                category = "Video Games"
+                game_quiz(category, difficulty)
 
             case 5:
-                selected_category = "Geography"
-                game_quiz(selected_category)
+                category = "Geography"
+                game_quiz(category, difficulty)
 
             case 6:
-                selected_category = "Vehicles"
-                game_quiz(selected_category)
+                category = "Vehicles"
+                game_quiz(category, difficulty)
 
             case 7:
-                selected_category = "Celebrities"
-                game_quiz(selected_category)
+                category = "Celebrities"
+                game_quiz(category, difficulty)
 
             case 8:
-                selected_category = "Anime & Manga"
-                game_quiz(selected_category)
+                category = "Anime & Manga"
+                game_quiz(category, difficulty)
 
             case 9:
-                selected_category = "Cartoons & Animation"
-                game_quiz(selected_category)
+                category = "Cartoons & Animation"
+                game_quiz(category, difficulty)
 
             case 10:
-                selected_category = "Mythology"
-                game_quiz(selected_category)
+                category = "Mythology"
+                game_quiz(category, difficulty)
                 
             case _:
                 print("Invalid option selected. Please select appropriate option.\n")
@@ -195,28 +195,57 @@ def quiz_game_mode():
     else:
         match choice_diff:
             case 1:
+                difficulty = "Easy"
                 game_quiz_menu()
 
             case 2:
+                difficulty = "Medium"
                 game_quiz_menu()
 
             case 3:
+                difficulty = "Hard"
                 game_quiz_menu()
 
             case 4:
+                difficulty = "Nightmare"
                 game_quiz_menu()
 
             case _:
                 print("Invalid option selected. Please select appropriate option.\n")
 
-def game_quiz(selected_category):
-    questions_list = data[selected_category]
+def game_quiz(category, difficulty):
+    questions_list = data[category]
     random.shuffle(questions_list)
     score = 0
+    streak_points = 0
+    streak = 0
+    streak += score
     
     for item in questions_list:
+        if streak > 3:
+            print("Streak bonus activated! 🎉")
+            if difficulty == "Easy":
+                lives = "❤️" * 7
+                streak_points = streak * 4
+            elif difficulty == "Medium":
+                lives = "❤️" * 5
+                streak_points = streak * 2.5
+            elif difficulty == "Hard":
+                lives_points = "❤️" * 3
+                streak = streak * 1.75
+            elif difficulty == "Nightmare":
+                lives = "❤️" * 1
+                streak_points = streak * 1.25
+        elif streak == 0:
+            print("Streak bonus is deactivated! 🚫")
+
+        if lives == "":
+            print("You are out of lives.\nGame over!")
+            break 
+
+        print("Lives:", lives)
         print(item["question"], "\n")
-    
+
         correct_ans = item["correct_answer"]
         incorrect_ans = item["incorrect_answers"]
         all_options = [correct_ans] + incorrect_ans
@@ -243,13 +272,15 @@ def game_quiz(selected_category):
                     print("\n✅ Correct answer!\n")
                 else:
                     print("\n❌ Wrong answer!\n")
-    
+                    lives -= "❤️"
+                    streak = 0
             else:
                 print("\nInvalid choice entered! Enter a vaild choice.\n")
     
     print("You have finished the Quiz.\n")
     print("=== Quiz results ===\n")
     print("Total correct answers:", score, "\n")
+    print("Points gained: ", streak_points, "\n")
 
 while True:
     print("~~~~ Quiz Mode ~~~~")
@@ -269,7 +300,7 @@ while True:
                 quiz_normal_mode()
 
             case 2:
-                pass
+                quiz_game_mode()
 
             case 3:
                 break
