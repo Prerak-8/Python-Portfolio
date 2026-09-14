@@ -196,19 +196,19 @@ def quiz_game_mode():
         match choice_diff:
             case 1:
                 difficulty = "Easy"
-                game_quiz_menu()
+                game_quiz_menu(difficulty)
 
             case 2:
                 difficulty = "Medium"
-                game_quiz_menu()
+                game_quiz_menu(difficulty)
 
             case 3:
                 difficulty = "Hard"
-                game_quiz_menu()
+                game_quiz_menu(difficulty)
 
             case 4:
                 difficulty = "Nightmare"
-                game_quiz_menu()
+                game_quiz_menu(difficulty)
 
             case _:
                 print("Invalid option selected. Please select appropriate option.\n")
@@ -217,33 +217,28 @@ def game_quiz(category, difficulty):
     questions_list = data[category]
     random.shuffle(questions_list)
     score = 0
-    streak_points = 0
+    lives = 0
     streak = 0
-    streak += score
+    streak_points = 0
+    streak_state = False
+
+    if difficulty == "Easy":
+        lives += 7
+    elif difficulty == "Medium":
+        lives += 5
+    elif difficulty == "Hard":
+        lives += 3
+    elif difficulty == "Nightmare":
+        lives += 1
     
     for item in questions_list:
-        if streak > 3:
-            print("Streak bonus activated! 🎉")
-            if difficulty == "Easy":
-                lives = "❤️" * 7
-                streak_points = streak * 4
-            elif difficulty == "Medium":
-                lives = "❤️" * 5
-                streak_points = streak * 2.5
-            elif difficulty == "Hard":
-                lives_points = "❤️" * 3
-                streak = streak * 1.75
-            elif difficulty == "Nightmare":
-                lives = "❤️" * 1
-                streak_points = streak * 1.25
-        elif streak == 0:
-            print("Streak bonus is deactivated! 🚫")
+        lives_display = lives * "❤️"
 
-        if lives == "":
-            print("You are out of lives.\nGame over!")
+        if lives_display == "":
+            print("You are out of lives.\nGame over!\n")
             break 
 
-        print("Lives:", lives)
+        print("Lives:", lives_display, "\n")
         print(item["question"], "\n")
 
         correct_ans = item["correct_answer"]
@@ -269,11 +264,28 @@ def game_quiz(category, difficulty):
     
                 if chosen_answer == correct_ans:
                     score += 1
+                    streak += 1
                     print("\n✅ Correct answer!\n")
+                    if streak == 3:
+                        streak_state = True
+                        print("Streak bonus activated! 🎉\n")
+                        if difficulty == "Easy":
+                            streak_points = score * 10
+                        elif difficulty == "Medium":
+                            streak_points = score * 7.5
+                        elif difficulty == "Hard":
+                            streak_points = score * 5
+                        elif difficulty == "Nightmare":
+                            streak_points = score * 2.5
                 else:
                     print("\n❌ Wrong answer!\n")
-                    lives -= "❤️"
+                    lives -= 1
                     streak = 0
+                    if streak == 0:
+                        if streak_state:
+                            print("Streak bonus is deactivated! 🚫\n")
+                            streak_state = False
+                    
             else:
                 print("\nInvalid choice entered! Enter a vaild choice.\n")
     
