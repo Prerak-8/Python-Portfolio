@@ -1,6 +1,7 @@
 import json
 import random
 import string
+import time
 
 print(">>>>=======================<<<<")
 print("    Welcome to Python Quiz.    ")
@@ -224,15 +225,20 @@ def game_quiz(category, difficulty):
 
     if difficulty == "Easy":
         lives += 7
+        print("⚠️ You have 45 seconds to answer each question.")
     elif difficulty == "Medium":
         lives += 5
+        print("⚠️ You have 35 seconds to answer each question.")
     elif difficulty == "Hard":
         lives += 3
+        print("⚠️ You have 30 seconds to answer each question.")
     elif difficulty == "Nightmare":
         lives += 1
-    
+        print("⚠️ You have 25 seconds to answer each question.")
+
     for item in questions_list:
         lives_display = lives * "❤️"
+        start_time = time.monotonic()
 
         if lives_display == "":
             print("You are out of lives.\nGame over!\n")
@@ -257,6 +263,8 @@ def game_quiz(category, difficulty):
     
         while not valid_choice:
             mcq_input = input("Enter your choice: ").capitalize()
+
+            time_elapsed = time.monotonic() - start_time
     
             if mcq_input in letter_mapping:
                 chosen_answer = letter_mapping[mcq_input]
@@ -288,6 +296,19 @@ def game_quiz(category, difficulty):
                     
             else:
                 print("\nInvalid choice entered! Enter a vaild choice.\n")
+
+        if difficulty == "Easy":
+            if time_elapsed >= 45:
+                break
+        elif difficulty == "Medium":
+            if time_elapsed >= 35:
+                break
+        elif difficulty == "Hard":
+            if time_elapsed >= 30:
+                break
+        elif difficulty == "Nightmare":
+            if time_elapsed >= 25:
+                break
     
     print("You have finished the Quiz.\n")
     print("=== Quiz results ===\n")
