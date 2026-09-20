@@ -222,23 +222,25 @@ def game_quiz(category, difficulty):
     streak = 0
     streak_points = 0
     streak_state = False
+    time_up = False
 
     if difficulty == "Easy":
         lives += 7
-        print("⚠️ You have 45 seconds to answer each question.")
+        time_limit = 40
     elif difficulty == "Medium":
         lives += 5
-        print("⚠️ You have 35 seconds to answer each question.")
+        time_limit = 30
     elif difficulty == "Hard":
         lives += 3
-        print("⚠️ You have 30 seconds to answer each question.")
+        time_limit = 25
     elif difficulty == "Nightmare":
         lives += 1
-        print("⚠️ You have 25 seconds to answer each question.")
+        time_limit = 20
+
+    print(f"⚠️ You have {time_limit} seconds to answer each question.\n")
 
     for item in questions_list:
         lives_display = lives * "❤️"
-        start_time = time.monotonic()
 
         if lives_display == "":
             print("You are out of lives.\nGame over!\n")
@@ -246,6 +248,7 @@ def game_quiz(category, difficulty):
 
         print("Lives:", lives_display, "\n")
         print(item["question"], "\n")
+        start_time = time.monotonic()
 
         correct_ans = item["correct_answer"]
         incorrect_ans = item["incorrect_answers"]
@@ -265,6 +268,11 @@ def game_quiz(category, difficulty):
             mcq_input = input("Enter your choice: ").capitalize()
 
             time_elapsed = time.monotonic() - start_time
+
+            if time_elapsed >= time_limit:
+                print(f"\nTime's up! You took {round(time_elapsed, 1)} seconds to answer the question.\n")
+                time_up = True
+                break
     
             if mcq_input in letter_mapping:
                 chosen_answer = letter_mapping[mcq_input]
@@ -278,13 +286,13 @@ def game_quiz(category, difficulty):
                         streak_state = True
                         print("Streak bonus activated! 🎉\n")
                         if difficulty == "Easy":
-                            streak_points = score * 10
+                            streak_points += score * 10
                         elif difficulty == "Medium":
-                            streak_points = score * 7.5
+                            streak_points += score * 7.5
                         elif difficulty == "Hard":
-                            streak_points = score * 5
+                            streak_points += score * 5
                         elif difficulty == "Nightmare":
-                            streak_points = score * 2.5
+                            streak_points += score * 2.5
                 else:
                     print("\n❌ Wrong answer!\n")
                     lives -= 1
@@ -293,27 +301,15 @@ def game_quiz(category, difficulty):
                         if streak_state:
                             print("Streak bonus is deactivated! 🚫\n")
                             streak_state = False
-                    
             else:
-                print("\nInvalid choice entered! Enter a vaild choice.\n")
+                print("\nInvalid choice entered!\nPlease enter a vaild choice.\n")
+        if time_up:
+            break
 
-        if difficulty == "Easy":
-            if time_elapsed >= 45:
-                break
-        elif difficulty == "Medium":
-            if time_elapsed >= 35:
-                break
-        elif difficulty == "Hard":
-            if time_elapsed >= 30:
-                break
-        elif difficulty == "Nightmare":
-            if time_elapsed >= 25:
-                break
-    
     print("You have finished the Quiz.\n")
     print("=== Quiz results ===\n")
     print("Total correct answers:", score, "\n")
-    print("Points gained: ", streak_points, "\n")
+    print("Streak bonus points:", streak_points, "\n")
 
 while True:
     print("~~~~ Quiz Mode ~~~~")
