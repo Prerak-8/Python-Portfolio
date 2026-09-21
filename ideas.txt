@@ -1,0 +1,13 @@
+# 1st project idea.
+
+Personal expense tracker. Lets user add expenses and income. Maybe add categories like food travel, shopping, etc. Edit delete entires. reamining balance. Search option. provide option to store as csv.
+
+# 2nd project idea
+
+Quiz with categories and a game like structure. Random questions get selected from collection of each category and no repetation. Also add a score system. Give option like normal quiz or game like quiz. 
+Has to be like mcq format for better user experience.
+add time limit to each question in game mode that way users cant cheat maybe and difficulty would seem real. 
+
+# 3rd
+
+An api type project you can choose one of the two weather info or getting specific or global news. Pyqt5 for weather and news will mostly just display text in a peroper format and should be readable by user. Also providing options to select category of news and showing trending news as results or providing option to search specifically. Also provdoing a link or name of website or something it's source.
