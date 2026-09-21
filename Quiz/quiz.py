@@ -75,46 +75,46 @@ def quiz_normal_mode():
                 print("Invalid option selected. Please select appropriate option.\n")
 
 def normal_quiz(category):
-        questions_list = data[category]
-        random.shuffle(questions_list)
-        score = 0
-        
-        for item in questions_list:
-            print(item["question"], "\n")
-        
-            correct_ans = item["correct_answer"]
-            incorrect_ans = item["incorrect_answers"]
-            all_options = [correct_ans] + incorrect_ans
-            random.shuffle(all_options)
-        
-            letter_mapping = {}
-            for index, option in enumerate(all_options):
-                letter = string.ascii_uppercase[index]
-                letter_mapping[letter] = option
-                print(f"{letter}. {option}")
-            print()
-        
-            valid_choice = False
-        
-            while not valid_choice:
-                mcq_input = input("Enter your choice: ").capitalize()
-        
-                if mcq_input in letter_mapping:
-                    chosen_answer = letter_mapping[mcq_input]
-                    valid_choice = True
-        
-                    if chosen_answer == correct_ans:
-                        score += 1
-                        print("\n✅ Correct answer!\n")
-                    else:
-                        print("\n❌ Wrong answer!\n")
-        
+    questions_list = data[category]
+    random.shuffle(questions_list)
+    score = 0
+    
+    for item in questions_list:
+        print(item["question"], "\n")
+    
+        correct_ans = item["correct_answer"]
+        incorrect_ans = item["incorrect_answers"]
+        all_options = [correct_ans] + incorrect_ans
+        random.shuffle(all_options)
+    
+        letter_mapping = {}
+        for index, option in enumerate(all_options):
+            letter = string.ascii_uppercase[index]
+            letter_mapping[letter] = option
+            print(f"{letter}. {option}")
+        print()
+    
+        valid_choice = False
+    
+        while not valid_choice:
+            mcq_input = input("Enter your choice: ").capitalize()
+    
+            if mcq_input in letter_mapping:
+                chosen_answer = letter_mapping[mcq_input]
+                valid_choice = True
+    
+                if chosen_answer == correct_ans:
+                    score += 1
+                    print("\n✅ Correct answer!\n")
                 else:
-                    print("\nInvalid choice entered! Enter a vaild choice.\n")
-        
-        print("You have finished the Quiz.\n")
-        print("=== Quiz results ===\n")
-        print("Total correct answers:", score, "\n")
+                    print("\n❌ Wrong answer!\n")
+    
+            else:
+                print("\nInvalid choice entered! Enter a valid choice.\n")
+    
+    print("You have finished the Quiz.\n")
+    print("=== Quiz results ===\n")
+    print("Total correct answers:", score, "\n")
 
 def game_quiz_menu(difficulty):
     print("---- Select Category for quiz ----")
@@ -248,7 +248,6 @@ def game_quiz(category, difficulty):
 
         print("Lives:", lives_display, "\n")
         print(item["question"], "\n")
-        start_time = time.monotonic()
 
         correct_ans = item["correct_answer"]
         incorrect_ans = item["incorrect_answers"]
@@ -263,10 +262,10 @@ def game_quiz(category, difficulty):
         print()
     
         valid_choice = False
+        start_time = time.monotonic()
     
         while not valid_choice:
             mcq_input = input("Enter your choice: ").capitalize()
-
             time_elapsed = time.monotonic() - start_time
 
             if time_elapsed >= time_limit:
@@ -297,12 +296,11 @@ def game_quiz(category, difficulty):
                     print("\n❌ Wrong answer!\n")
                     lives -= 1
                     streak = 0
-                    if streak == 0:
-                        if streak_state:
-                            print("Streak bonus is deactivated! 🚫\n")
-                            streak_state = False
+                    if streak_state:
+                        print("Streak bonus is deactivated! 🚫\n")
+                        streak_state = False
             else:
-                print("\nInvalid choice entered!\nPlease enter a vaild choice.\n")
+                print("\nInvalid choice entered!\nPlease enter a valid choice.\n")
         if time_up:
             break
 
