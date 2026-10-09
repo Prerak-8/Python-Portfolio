@@ -1,31 +1,57 @@
 import sys
 import requests
-from PyQt5.QtWidgets import (QApplication, QWidget, QLabel, 
-                             QPushButton, QVBoxLayout)
+from PyQt5.QtWidgets import (QApplication, QWidget, QMainWindow, 
+                             QLabel, QPushButton, QHBoxLayout, QVBoxLayout)
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFont
 
-class Information_Dashboard(QWidget):
+class Information_Dashboard(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.initUI()
+        central_widget = QWidget()
+        self.setCentralWidget(central_widget)
         self.setWindowTitle("Information Dashboard Project")
-        self.setGeometry(250, 150, 1600, 900)
 
         label = QLabel("Daily Information Dashboard", self)
         label.setFont(QFont("Helvetica", 25))
-        label.setGeometry(450, -40, 1000, 150)
         label.setStyleSheet("font-weight: bold;")
-        label.setAlignment(Qt.AlignVCenter)
+        label.setAlignment(Qt.AlignCenter)
+
+        vbox = QVBoxLayout()
+        vbox.addWidget(label)
+
+        hbox = QHBoxLayout()
+
+        weather_widget = Weather()
+        news_widget = News()
+
+        hbox.addWidget(weather_widget)
+        hbox.addWidget(news_widget)
+
+        vbox.addLayout(hbox)
+        central_widget.setLayout(vbox)
+    
+class Weather(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
     
     def initUI(self):
-        pass
-
-class Weather(QWidget):
-    pass
+        hbox = QHBoxLayout()
+        label_weather = QLabel("Weather")
+        hbox.addWidget(label_weather)
+        self.setLayout(hbox)
 
 class News(QWidget):
-    pass
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        hbox = QHBoxLayout()
+        label_news = QLabel("News")
+        hbox.addWidget(label_news)
+        self.setLayout(hbox)
 
 if __name__ == "__main__":
     program = QApplication(sys.argv)
