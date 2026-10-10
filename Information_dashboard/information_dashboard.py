@@ -1,6 +1,6 @@
 import sys
 import requests
-from PyQt5.QtWidgets import (QApplication, QWidget, QMainWindow, 
+from PyQt5.QtWidgets import (QApplication, QWidget, QMainWindow, QLineEdit, 
                              QLabel, QPushButton, QHBoxLayout, QVBoxLayout)
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFont
@@ -37,10 +37,26 @@ class Weather(QWidget):
         self.initUI()
     
     def initUI(self):
-        hbox = QHBoxLayout()
+        vbox = QVBoxLayout()
+        
         label_weather = QLabel("Weather")
-        hbox.addWidget(label_weather)
-        self.setLayout(hbox)
+        city_label = QLabel("Enter city name:")
+
+        self.city_input = QLineEdit()
+        self.button = QPushButton("Get Weather")
+
+        self.button.setStyleSheet("font-size: 25px;")
+        self.button.clicked.connect(self.get_weather)
+        
+        vbox.addWidget(label_weather)
+        vbox.addWidget(city_label)
+        vbox.addWidget(self.city_input)
+        vbox.addWidget(self.button)
+
+        self.setLayout(vbox)
+
+    def get_weather(self):
+        pass
 
 class News(QWidget):
     def __init__(self):
