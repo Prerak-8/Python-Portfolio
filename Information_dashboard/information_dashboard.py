@@ -43,15 +43,15 @@ class Weather(QWidget):
         city_label = QLabel("Enter city name:")
 
         self.city_input = QLineEdit()
-        self.button = QPushButton("Get Weather")
+        self.weather_button = QPushButton("Get Weather")
 
-        self.button.setStyleSheet("font-size: 25px;")
-        self.button.clicked.connect(self.get_weather)
+        self.weather_button.setStyleSheet("font-size: 25px;")
+        self.weather_button.clicked.connect(self.get_weather)
         
         vbox.addWidget(label_weather)
         vbox.addWidget(city_label)
         vbox.addWidget(self.city_input)
-        vbox.addWidget(self.button)
+        vbox.addWidget(self.weather_button)
 
         self.setLayout(vbox)
 
@@ -64,10 +64,26 @@ class News(QWidget):
         self.initUI()
 
     def initUI(self):
-        hbox = QHBoxLayout()
+        vbox = QVBoxLayout()
+
         label_news = QLabel("News")
-        hbox.addWidget(label_news)
-        self.setLayout(hbox)
+        search_label = QLabel("Search news:")
+        
+        self.search_input = QLineEdit()
+        self.news_button = QPushButton("Get News")
+        
+        self.news_button.setStyleSheet("font-size: 25px;")
+        self.news_button.clicked.connect(self.get_news)
+        
+        vbox.addWidget(label_news)
+        vbox.addWidget(search_label)
+        vbox.addWidget(self.search_input)
+        vbox.addWidget(self.news_button)
+        
+        self.setLayout(vbox)
+        
+    def get_news(self):
+        pass
 
 if __name__ == "__main__":
     program = QApplication(sys.argv)
