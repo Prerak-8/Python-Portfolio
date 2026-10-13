@@ -38,13 +38,14 @@ class Weather(QWidget):
     
     def initUI(self):
         vbox = QVBoxLayout()
+        self.city_input = QLineEdit()
+        self.weather_button = QPushButton("Get Weather")
         
         label_weather = QLabel("Weather")
         city_label = QLabel("Enter city name:")
-
-        self.city_input = QLineEdit()
-        self.weather_button = QPushButton("Get Weather")
-
+        label_weather.setAlignment(Qt.AlignCenter)
+        city_label.setAlignment(Qt.AlignCenter)
+        self.city_input.setAlignment(Qt.AlignCenter)
         self.weather_button.setStyleSheet("font-size: 25px;")
         self.weather_button.clicked.connect(self.get_weather)
         
@@ -65,13 +66,14 @@ class News(QWidget):
 
     def initUI(self):
         vbox = QVBoxLayout()
+        self.search_input = QLineEdit()
+        self.news_button = QPushButton("Get News")
 
         label_news = QLabel("News")
         search_label = QLabel("Search news:")
-        
-        self.search_input = QLineEdit()
-        self.news_button = QPushButton("Get News")
-        
+        label_news.setAlignment(Qt.AlignCenter)
+        search_label.setAlignment(Qt.AlignCenter)
+        self.search_input.setAlignment(Qt.AlignCenter)
         self.news_button.setStyleSheet("font-size: 25px;")
         self.news_button.clicked.connect(self.get_news)
         
