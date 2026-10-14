@@ -5,6 +5,14 @@ from PyQt5.QtWidgets import (QApplication, QWidget, QMainWindow, QLineEdit,
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFont
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_key_weather = os.getenv("OPENWEATHER_API_KEY")
+api_key_news = os.getenv("GNEWS_API_KEY")
+
 class Information_Dashboard(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -43,6 +51,8 @@ class Weather(QWidget):
         
         label_weather = QLabel("Weather")
         city_label = QLabel("Enter city name:")
+        self.temperature_label = QLabel(self)
+        self.description_label = QLabel(self)
         label_weather.setAlignment(Qt.AlignCenter)
         city_label.setAlignment(Qt.AlignCenter)
         self.city_input.setAlignment(Qt.AlignCenter)
@@ -53,11 +63,67 @@ class Weather(QWidget):
         vbox.addWidget(city_label)
         vbox.addWidget(self.city_input)
         vbox.addWidget(self.weather_button)
+        vbox.addWidget(self.temperature_label)
+        vbox.addWidget(self.description_label)
 
         self.setLayout(vbox)
 
     def get_weather(self):
-        pass
+
+        city = self.city_input.text()
+        url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key_weather}"
+
+        try:
+            response = requests.get(url, timeout = 10)
+            response.raise_for_status()
+            data = response.json()
+
+            if data["cod"] == 200:
+                self.display_weather(data)
+
+        except requests.exceptions.HTTPError as http_error:
+            match response.status_code:
+                case 400:
+                    self.display_error("Bad request:\nPlease check your input")
+                case 401:
+                    self.display_error("Unauthorized:\nInvalid API key")
+                case 403:
+                    self.display_error("Forbidden:\nAccess is denied")
+                case 404:
+                    self.display_error("Not found:\nCity not found")
+                case 500:
+                    self.display_error("Internal Server Error:\nPlease try again later")
+                case 502:
+                    self.display_error("Bad Gateway:\nInvalid response from the server")
+                case 503:
+                    self.display_error("Service Unavailable:\nServer is down")
+                case 504:
+                    self.display_error("Gateway Timeout:\nNo response from the server")
+                case _:
+                    self.display_error(f"HTTP error occured:\n{http_error}")
+
+        except requests.exceptions.ConnectionError:
+            self.display_error("Connection Error:\nCheck your internet connection")
+        except requests.exceptions.Timeout:
+            self.display_error("Timeout Error:\nThe request timed out")
+        except requests.exceptions.TooManyRedirects:
+            self.display_error("Too many Redirects:\nCheck the URL")
+        except requests.exceptions.RequestException as req_error:
+            self.display_error(f"Request Error:\n{req_error}")
+
+    def display_error(self, message):
+        self.temperature_label.setStyleSheet("font-size: 20px;")
+        self.temperature_label.setText(message)
+        self.description_label.clear()
+
+    def display_weather(self, data):
+        self.temperature_label.setStyleSheet("font-size: 65px;")
+        temperature_k = data["main"]["temp"]
+        temperature_c = temperature_k - 273.15
+        weather_description = data["weather"][0]["description"]
+
+        self.temperature_label.setText(f"{temperature_c:.0f}°C")
+        self.description_label.setText(weather_description)
 
 class News(QWidget):
     def __init__(self):
@@ -66,25 +132,54 @@ class News(QWidget):
 
     def initUI(self):
         vbox = QVBoxLayout()
-        self.search_input = QLineEdit()
+        self.search_news_input = QLineEdit()
         self.news_button = QPushButton("Get News")
 
         label_news = QLabel("News")
         search_label = QLabel("Search news:")
         label_news.setAlignment(Qt.AlignCenter)
         search_label.setAlignment(Qt.AlignCenter)
-        self.search_input.setAlignment(Qt.AlignCenter)
+        self.search_news_input.setAlignment(Qt.AlignCenter)
         self.news_button.setStyleSheet("font-size: 25px;")
         self.news_button.clicked.connect(self.get_news)
         
         vbox.addWidget(label_news)
         vbox.addWidget(search_label)
-        vbox.addWidget(self.search_input)
+        vbox.addWidget(self.search_news_input)
         vbox.addWidget(self.news_button)
         
         self.setLayout(vbox)
         
     def get_news(self):
+
+        search = self.search_news_input.text()
+
+        try:
+            response = requests.get(
+                "https://gnews.io/api/v4/search",
+                params={
+                    "q": search,
+                    "lang": "en",
+                    "max": 3,
+                    "apikey": api_key_news
+                },
+                timeout = 10
+            )
+
+            print("GNews status:", response.status_code)
+            response.raise_for_status()
+
+            data = response.json()
+            print("Articles:", data.get("articles", []))
+
+        except requests.exceptions.RequestException as error:
+            print("GNews request failed:", error)
+
+            if error.response is not None:
+                print("API error details:", error.response.text)
+
+
+    def display_news(self, data):
         pass
 
 if __name__ == "__main__":
