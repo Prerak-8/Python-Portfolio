@@ -137,6 +137,9 @@ class News(QWidget):
 
         label_news = QLabel("News")
         search_label = QLabel("Search news:")
+        self.news_publisher = QLabel("Publisher:")
+        self.news_description = QLabel(self)
+        self.news_source_link = QLabel("Source:")
         label_news.setAlignment(Qt.AlignCenter)
         search_label.setAlignment(Qt.AlignCenter)
         self.search_news_input.setAlignment(Qt.AlignCenter)
@@ -147,6 +150,13 @@ class News(QWidget):
         vbox.addWidget(search_label)
         vbox.addWidget(self.search_news_input)
         vbox.addWidget(self.news_button)
+        vbox.addWidget(self.news_publisher)
+        vbox.addWidget(self.news_description)
+        vbox.addWidget(self.news_source_link)
+
+        self.news_publisher.setWordWrap(True)
+        self.news_description.setWordWrap(True)
+        self.news_source_link.setWordWrap(True)
         
         self.setLayout(vbox)
         
@@ -165,25 +175,59 @@ class News(QWidget):
                 },
                 timeout = 10
             )
-
-            print("GNews status:", response.status_code)
             response.raise_for_status()
-
             data = response.json()
-            print("Articles:", data.get("articles", []))
+            self.display_news(data)
 
-        except requests.exceptions.RequestException as error:
-            print("GNews request failed:", error)
+        except requests.exceptions.HTTPError as http_error:
+            match response.status_code:
+                case 400:
+                    self.display_error("Bad request:\nPlease check your input")
+                case 401:
+                    self.display_error("Unauthorized:\nInvalid API key")
+                case 403:
+                    self.display_error("Forbidden:\nAccess is denied")
+                case 404:
+                    self.display_error("Not found:\nCity not found")
+                case 500:
+                    self.display_error("Internal Server Error:\nPlease try again later")
+                case 502:
+                    self.display_error("Bad Gateway:\nInvalid response from the server")
+                case 503:
+                    self.display_error("Service Unavailable:\nServer is down")
+                case 504:
+                    self.display_error("Gateway Timeout:\nNo response from the server")
+                case _:
+                    self.display_error(f"HTTP error occured:\n{http_error}")
 
-            if error.response is not None:
-                print("API error details:", error.response.text)
-
+        except requests.exceptions.ConnectionError:
+            self.display_error("Connection Error:\nCheck your internet connection")
+        except requests.exceptions.Timeout:
+            self.display_error("Timeout Error:\nThe request timed out")
+        except requests.exceptions.TooManyRedirects:
+            self.display_error("Too many Redirects:\nCheck the URL")
+        except requests.exceptions.RequestException as req_error:
+            self.display_error(f"Request Error:\n{req_error}")
 
     def display_news(self, data):
-        pass
+        articles = data.get("articles", [])
+
+        if not articles:
+            self.news_publisher.setText("No articles found.")
+            self.news_description.clear()
+            self.news_source_link.clear()
+            return
+        
+        news_description = articles[0]["description"]
+        news_publisher = articles[0]["source"]["name"]
+        news_source_link = articles[0]["url"]
+
+        self.news_description.setText(news_description)
+        self.news_publisher.setText(news_publisher)
+        self.news_source_link.setText(news_source_link)
 
 if __name__ == "__main__":
     program = QApplication(sys.argv)
-    information_dashboard_program =Information_Dashboard()
+    information_dashboard_program = Information_Dashboard()
     information_dashboard_program.show()
     sys.exit(program.exec_())
