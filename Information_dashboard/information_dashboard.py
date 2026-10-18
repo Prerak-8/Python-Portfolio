@@ -56,6 +56,8 @@ class Weather(QWidget):
         label_weather.setAlignment(Qt.AlignCenter)
         city_label.setAlignment(Qt.AlignCenter)
         self.city_input.setAlignment(Qt.AlignCenter)
+        self.temperature_label.setAlignment(Qt.AlignCenter)
+        self.description_label.setAlignment(Qt.AlignCenter)
         self.weather_button.setStyleSheet("font-size: 25px;")
         self.weather_button.clicked.connect(self.get_weather)
         
@@ -131,34 +133,37 @@ class News(QWidget):
         self.initUI()
 
     def initUI(self):
-        vbox = QVBoxLayout()
+        self.news_layout = QVBoxLayout()
         self.search_news_input = QLineEdit()
         self.news_button = QPushButton("Get News")
 
         label_news = QLabel("News")
         search_label = QLabel("Search news:")
+        self.news_title = QLabel(self)
         self.news_publisher = QLabel("Publisher:")
         self.news_description = QLabel(self)
         self.news_source_link = QLabel("Source:")
+        self.news_title.setAlignment(Qt.AlignCenter)
         label_news.setAlignment(Qt.AlignCenter)
         search_label.setAlignment(Qt.AlignCenter)
         self.search_news_input.setAlignment(Qt.AlignCenter)
         self.news_button.setStyleSheet("font-size: 25px;")
         self.news_button.clicked.connect(self.get_news)
         
-        vbox.addWidget(label_news)
-        vbox.addWidget(search_label)
-        vbox.addWidget(self.search_news_input)
-        vbox.addWidget(self.news_button)
-        vbox.addWidget(self.news_publisher)
-        vbox.addWidget(self.news_description)
-        vbox.addWidget(self.news_source_link)
+        self.news_layout.addWidget(label_news)
+        self.news_layout.addWidget(search_label)
+        self.news_layout.addWidget(self.search_news_input)
+        self.news_layout.addWidget(self.news_button)
+        self.news_layout.addWidget(self.news_title)
+        self.news_layout.addWidget(self.news_publisher)
+        self.news_layout.addWidget(self.news_description)
+        self.news_layout.addWidget(self.news_source_link)
 
         self.news_publisher.setWordWrap(True)
         self.news_description.setWordWrap(True)
         self.news_source_link.setWordWrap(True)
-        
-        self.setLayout(vbox)
+
+        self.setLayout(self.news_layout)
         
     def get_news(self):
 
@@ -210,21 +215,35 @@ class News(QWidget):
             self.display_error(f"Request Error:\n{req_error}")
 
     def display_news(self, data):
-        articles = data.get("articles", [])
+        self.articles = data.get("articles", [])
 
-        if not articles:
+        if not self.articles:
             self.news_publisher.setText("No articles found.")
             self.news_description.clear()
             self.news_source_link.clear()
             return
         
-        news_description = articles[0]["description"]
-        news_publisher = articles[0]["source"]["name"]
-        news_source_link = articles[0]["url"]
+        news_title = self.articles[0]["title"]
+        news_description = self.articles[0]["description"]
+        news_publisher = self.articles[0]["source"]["name"]
+        news_source_link = self.articles[0]["url"]
 
+        self.news_title.setText(news_title)
         self.news_description.setText(news_description)
         self.news_publisher.setText(news_publisher)
         self.news_source_link.setText(news_source_link)
+
+        article_text = (
+            f"{news_title}\n"
+            f"Publisher: {news_publisher}\n"
+            f"{news_description}\n"
+            f"Source: {news_source_link}"
+        )
+        
+        for article_text in self.articles:
+            label = QLabel(article_text)
+            label.setWordWrap(True)
+            self.news_layout.addWidget(label)
 
 if __name__ == "__main__":
     program = QApplication(sys.argv)
