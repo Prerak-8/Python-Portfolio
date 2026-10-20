@@ -1,7 +1,7 @@
 import sys
 import requests
 from PyQt5.QtWidgets import (QApplication, QWidget, QMainWindow, QLineEdit, 
-                             QLabel, QPushButton, QHBoxLayout, QVBoxLayout)
+                             QLabel, QPushButton, QHBoxLayout, QVBoxLayout, QScrollArea)
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFont
 
@@ -53,11 +53,17 @@ class Weather(QWidget):
         city_label = QLabel("Enter city name:")
         self.temperature_label = QLabel(self)
         self.description_label = QLabel(self)
+        self.pressure_label = QLabel("Pressure:")
+        self.humidity_label = QLabel("Humidity:")
+        self.visibility_label = QLabel("Visibility:")
         label_weather.setAlignment(Qt.AlignCenter)
         city_label.setAlignment(Qt.AlignCenter)
         self.city_input.setAlignment(Qt.AlignCenter)
         self.temperature_label.setAlignment(Qt.AlignCenter)
         self.description_label.setAlignment(Qt.AlignCenter)
+        self.pressure_label.setAlignment(Qt.AlignLeft)
+        self.humidity_label.setAlignment(Qt.AlignLeft)
+        self.visibility_label.setAlignment(Qt.AlignLeft)
         self.weather_button.setStyleSheet("font-size: 25px;")
         self.weather_button.clicked.connect(self.get_weather)
         
@@ -67,6 +73,9 @@ class Weather(QWidget):
         vbox.addWidget(self.weather_button)
         vbox.addWidget(self.temperature_label)
         vbox.addWidget(self.description_label)
+        vbox.addWidget(self.pressure_label)
+        vbox.addWidget(self.humidity_label)
+        vbox.addWidget(self.visibility_label)
 
         self.setLayout(vbox)
 
@@ -126,6 +135,9 @@ class Weather(QWidget):
 
         self.temperature_label.setText(f"{temperature_c:.0f}°C")
         self.description_label.setText(weather_description)
+        self.pressure_label.setText(f"Pressure: {data['main']['pressure']} hPa")
+        self.humidity_label.setText(f"Humidity: {data['main']['humidity']}%")
+        self.visibility_label.setText(f"Visibility: {data['visibility'] / 1000:.1f} km")
 
 class News(QWidget):
     def __init__(self):
@@ -139,11 +151,7 @@ class News(QWidget):
 
         label_news = QLabel("News")
         search_label = QLabel("Search news:")
-        self.news_title = QLabel(self)
-        self.news_publisher = QLabel("Publisher:")
-        self.news_description = QLabel(self)
-        self.news_source_link = QLabel("Source:")
-        self.news_title.setAlignment(Qt.AlignCenter)
+        
         label_news.setAlignment(Qt.AlignCenter)
         search_label.setAlignment(Qt.AlignCenter)
         self.search_news_input.setAlignment(Qt.AlignCenter)
@@ -154,15 +162,16 @@ class News(QWidget):
         self.news_layout.addWidget(search_label)
         self.news_layout.addWidget(self.search_news_input)
         self.news_layout.addWidget(self.news_button)
-        self.news_layout.addWidget(self.news_title)
-        self.news_layout.addWidget(self.news_publisher)
-        self.news_layout.addWidget(self.news_description)
-        self.news_layout.addWidget(self.news_source_link)
 
-        self.news_publisher.setWordWrap(True)
-        self.news_description.setWordWrap(True)
-        self.news_source_link.setWordWrap(True)
+        self.news_results_widget = QWidget()
+        self.news_results_layout = QVBoxLayout(self.news_results_widget)
+        self.news_status_label = QLabel()
+        self.news_results_layout.addWidget(self.news_status_label)
+        self.news_scroll = QScrollArea()
+        self.news_scroll.setWidgetResizable(True)
+        self.news_scroll.setWidget(self.news_results_widget)
 
+        self.news_layout.addWidget(self.news_scroll)
         self.setLayout(self.news_layout)
         
     def get_news(self):
@@ -218,32 +227,25 @@ class News(QWidget):
         self.articles = data.get("articles", [])
 
         if not self.articles:
-            self.news_publisher.setText("No articles found.")
-            self.news_description.clear()
-            self.news_source_link.clear()
+            self.news_status_label.setText("No articles found.")
             return
-        
-        news_title = self.articles[0]["title"]
-        news_description = self.articles[0]["description"]
-        news_publisher = self.articles[0]["source"]["name"]
-        news_source_link = self.articles[0]["url"]
 
-        self.news_title.setText(news_title)
-        self.news_description.setText(news_description)
-        self.news_publisher.setText(news_publisher)
-        self.news_source_link.setText(news_source_link)
-
-        article_text = (
-            f"{news_title}\n"
-            f"Publisher: {news_publisher}\n"
-            f"{news_description}\n"
-            f"Source: {news_source_link}"
-        )
+        self.news_status_label.clear()
         
-        for article_text in self.articles:
+        for article in self.articles:
+            news_title = article["title"]
+            news_description = article["description"]
+            news_publisher = article["source"]["name"]
+            news_source_link = article["url"]
+            article_text = (
+                f"{news_title}\n\n"
+                f"Publisher: {news_publisher}\n\n"
+                f"{news_description}\n\n"
+                f"Source: {news_source_link}"
+            )
             label = QLabel(article_text)
             label.setWordWrap(True)
-            self.news_layout.addWidget(label)
+            self.news_results_layout.addWidget(label)
 
 if __name__ == "__main__":
     program = QApplication(sys.argv)
