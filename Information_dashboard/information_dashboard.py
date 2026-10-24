@@ -77,7 +77,7 @@ class Weather(QWidget):
         vbox.addWidget(self.humidity_label)
         vbox.addWidget(self.visibility_label)
 
-        label_weather.setObjectName("Weather_title")
+        label_weather.setObjectName("WeatherTitle")
         self.city_input.setObjectName("City")
         self.temperature_label.setObjectName("Temperature") 
         self.description_label.setObjectName("Description")
@@ -180,9 +180,9 @@ class News(QWidget):
         self.news_scroll.setWidgetResizable(True)
         self.news_scroll.setWidget(self.news_results_widget)
 
-        label_news.setObjectName("News_title")
-        search_label.setObjectName("News_search")
-        self.news_status_label.setObjectName("News_status")
+        label_news.setObjectName("NewsTitle")
+        search_label.setObjectName("NewsSearch")
+        self.news_status_label.setObjectName("NewsStatus")
 
         self.news_layout.addWidget(self.news_scroll)
         self.setLayout(self.news_layout)
@@ -236,6 +236,11 @@ class News(QWidget):
         except requests.exceptions.RequestException as req_error:
             self.display_error(f"Request Error:\n{req_error}")
 
+    def display_error(self, message):
+            self.news_status_label.setStyleSheet("font-size: 20px;")
+            self.news_status_label.setText(message)
+            self.news_results_layout.clear()
+
     def display_news(self, data):
         self.articles = data.get("articles", [])
 
@@ -248,19 +253,33 @@ class News(QWidget):
         for article in self.articles:
             news_article = QWidget()
             article_layout = QVBoxLayout()
-            news_title = QLabel()
-            news_description = QLabel()
-            news_publisher = QLabel()
-            news_source_link = QLabel()
+
             news_title = article["title"]
             news_description = article["description"]
             news_publisher = article["source"]["name"]
             news_source_link = article["url"]
-            article_layout.addWidget(news_title)
-            article_layout.addWidget(news_description)
-            article_layout.addWidget(news_publisher)
-            article_layout.addWidget(news_source_link)
+            news_title_label = QLabel(news_title)
+            news_description_label = QLabel(news_description)
+            news_publisher_label = QLabel(news_publisher)
+            news_source_link_label = QLabel(news_source_link)
+
+            news_title_label.setWordWrap(True)
+            news_description_label.setWordWrap(True)
+            news_publisher_label.setWordWrap(True)
+            news_source_link_label.setWordWrap(True)
+
+            news_title_label.setObjectName("NewsArticleTitle")
+            news_description_label.setObjectName("NewsArticlePublisher")
+            news_publisher_label.setObjectName("NewsArticleDescription")
+            news_source_link_label.setObjectName("NewsArticleSource")
+
+            article_layout.addWidget(news_title_label)
+            article_layout.addWidget(news_publisher_label)
+            article_layout.addWidget(news_description_label)
+            article_layout.addWidget(news_source_link_label)
+            news_article.setLayout(article_layout)
             self.news_results_layout.addWidget(news_article)
+            self.article_labels.append(news_article)            
 
 if __name__ == "__main__":
     program = QApplication(sys.argv)
