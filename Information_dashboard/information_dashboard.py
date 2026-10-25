@@ -1,6 +1,6 @@
 import sys
 import requests
-from PyQt5.QtWidgets import (QApplication, QWidget, QMainWindow, QLineEdit, 
+from PyQt5.QtWidgets import (QApplication, QWidget, QMainWindow, QLineEdit, QFrame,
                              QLabel, QPushButton, QHBoxLayout, QVBoxLayout, QScrollArea)
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFont
@@ -21,9 +21,14 @@ class Information_Dashboard(QMainWindow):
         self.setWindowTitle("Information Dashboard Project")
 
         label = QLabel("Daily Information Dashboard", self)
+        divider = QFrame()
         label.setFont(QFont("Helvetica", 25))
         label.setStyleSheet("font-weight: bold;")
         label.setAlignment(Qt.AlignCenter)
+        divider.setFrameShadow(QFrame.Sunken)
+        divider.setFrameShape(QFrame.VLine)
+        divider.setLineWidth(2)
+        divider.setStyleSheet("QFrame { background-color: black; }")
 
         vbox = QVBoxLayout()
         vbox.addWidget(label)
@@ -34,6 +39,7 @@ class Information_Dashboard(QMainWindow):
         news_widget = News()
 
         hbox.addWidget(weather_widget)
+        hbox.addWidget(divider)
         hbox.addWidget(news_widget)
 
         vbox.addLayout(hbox)
@@ -50,14 +56,14 @@ class Weather(QWidget):
         self.weather_button = QPushButton("Get Weather")
         
         label_weather = QLabel("Weather")
-        city_label = QLabel("Enter city name:")
+        self.city_label = QLabel("Enter city name:")
         self.temperature_label = QLabel(self)
         self.description_label = QLabel(self)
         self.pressure_label = QLabel("Pressure:")
         self.humidity_label = QLabel("Humidity:")
         self.visibility_label = QLabel("Visibility:")
         label_weather.setAlignment(Qt.AlignCenter)
-        city_label.setAlignment(Qt.AlignCenter)
+        self.city_label.setAlignment(Qt.AlignCenter)
         self.city_input.setAlignment(Qt.AlignCenter)
         self.temperature_label.setAlignment(Qt.AlignCenter)
         self.description_label.setAlignment(Qt.AlignCenter)
@@ -68,7 +74,7 @@ class Weather(QWidget):
         self.weather_button.clicked.connect(self.get_weather)
         
         vbox.addWidget(label_weather)
-        vbox.addWidget(city_label)
+        vbox.addWidget(self.city_label)
         vbox.addWidget(self.city_input)
         vbox.addWidget(self.weather_button)
         vbox.addWidget(self.temperature_label)
@@ -78,12 +84,37 @@ class Weather(QWidget):
         vbox.addWidget(self.visibility_label)
 
         label_weather.setObjectName("WeatherTitle")
-        self.city_input.setObjectName("City")
+        self.city_label.setObjectName("City")
         self.temperature_label.setObjectName("Temperature") 
         self.description_label.setObjectName("Description")
         self.pressure_label.setObjectName("Pressure")
         self.humidity_label.setObjectName("Humidity")
         self.visibility_label.setObjectName("Visibility")
+
+        self.setStyleSheet("""
+            QLabel{
+                font-family: Arial;
+                padding: 10px 10px;
+            }
+            QLabel#WeatherTitle{
+                font-size: 40px;
+                font-weight: bold;
+            }
+            QLabel#City{
+                font-size: 32px;
+            }
+            QLabel#Temperature{
+                font-size: 35px;
+                font-weight: bold;
+            }
+            QLabel#Description{
+                font-size: 27px;
+                font-style: italic;
+            }
+            QLabel#Pressure, QLabel#Humidity, QLabel#Visibility{
+                font-size: 20px;
+            }
+        """)
 
         self.setLayout(vbox)
 
@@ -184,6 +215,36 @@ class News(QWidget):
         search_label.setObjectName("NewsSearch")
         self.news_status_label.setObjectName("NewsStatus")
 
+        self.setStyleSheet("""
+            QLabel{
+                font-family: Arial;
+                padding: 10px 10px;
+            }
+            QLabel#NewsTitle{
+                font-size: 40px;
+                font-weight: bold;
+            }
+            QLabel#NewsSearch{
+                font-size: 32px;
+            }
+            QLabel#NewsStatus{
+                font-size: 27px;
+                font-style: italic;
+            }
+            QLabel#NewsArticleTitle{
+                font-size: 27px;
+            }
+            QLabel#NewsArticleDescription{
+                font-size: 20px;
+            }
+            QLabel#NewsArticlePublisher{
+                font-size: 23px;
+            }
+            QLabel#NewsArticleSource{
+                font-size: 20px;
+            }
+        """)
+
         self.news_layout.addWidget(self.news_scroll)
         self.setLayout(self.news_layout)
         
@@ -260,8 +321,8 @@ class News(QWidget):
             news_source_link = article["url"]
             news_title_label = QLabel(news_title)
             news_description_label = QLabel(news_description)
-            news_publisher_label = QLabel(news_publisher)
-            news_source_link_label = QLabel(news_source_link)
+            news_publisher_label = QLabel(f"Publisher: {news_publisher}",)
+            news_source_link_label = QLabel(f"Source: {news_source_link}")
 
             news_title_label.setWordWrap(True)
             news_description_label.setWordWrap(True)
@@ -269,8 +330,8 @@ class News(QWidget):
             news_source_link_label.setWordWrap(True)
 
             news_title_label.setObjectName("NewsArticleTitle")
-            news_description_label.setObjectName("NewsArticlePublisher")
-            news_publisher_label.setObjectName("NewsArticleDescription")
+            news_description_label.setObjectName("NewsArticleDescription")
+            news_publisher_label.setObjectName("NewsArticlePublisher")
             news_source_link_label.setObjectName("NewsArticleSource")
 
             article_layout.addWidget(news_title_label)
