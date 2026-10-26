@@ -59,9 +59,9 @@ class Weather(QWidget):
         self.city_label = QLabel("Enter city name:")
         self.temperature_label = QLabel(self)
         self.description_label = QLabel(self)
-        self.pressure_label = QLabel("Pressure:")
-        self.humidity_label = QLabel("Humidity:")
-        self.visibility_label = QLabel("Visibility:")
+        self.pressure_label = QLabel(self)
+        self.humidity_label = QLabel(self)
+        self.visibility_label = QLabel(self)
         label_weather.setAlignment(Qt.AlignCenter)
         self.city_label.setAlignment(Qt.AlignCenter)
         self.city_input.setAlignment(Qt.AlignCenter)
@@ -299,10 +299,11 @@ class News(QWidget):
 
     def display_error(self, message):
             self.news_status_label.setStyleSheet("font-size: 20px;")
+            self.clear_article_results()
             self.news_status_label.setText(message)
-            self.news_results_layout.clear()
 
     def display_news(self, data):
+        self.clear_article_results()
         self.articles = data.get("articles", [])
 
         if not self.articles:
@@ -322,12 +323,14 @@ class News(QWidget):
             news_title_label = QLabel(news_title)
             news_description_label = QLabel(news_description)
             news_publisher_label = QLabel(f"Publisher: {news_publisher}",)
-            news_source_link_label = QLabel(f"Source: {news_source_link}")
+            news_source_link_label = QLabel("Source: " f'<a href="{news_source_link}">Read article ↗</a>')
 
             news_title_label.setWordWrap(True)
             news_description_label.setWordWrap(True)
             news_publisher_label.setWordWrap(True)
             news_source_link_label.setWordWrap(True)
+
+            news_source_link_label.setOpenExternalLinks(True)
 
             news_title_label.setObjectName("NewsArticleTitle")
             news_description_label.setObjectName("NewsArticleDescription")
@@ -340,7 +343,14 @@ class News(QWidget):
             article_layout.addWidget(news_source_link_label)
             news_article.setLayout(article_layout)
             self.news_results_layout.addWidget(news_article)
-            self.article_labels.append(news_article)            
+            self.article_labels.append(news_article)  
+
+    def clear_article_results(self):
+        for article_widget in self.article_labels:
+            self.news_results_layout.removeWidget(article_widget)
+            article_widget.deleteLater()
+
+        self.article_labels.clear()          
 
 if __name__ == "__main__":
     program = QApplication(sys.argv)
