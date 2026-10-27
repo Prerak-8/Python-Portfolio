@@ -19,6 +19,7 @@ class Information_Dashboard(QMainWindow):
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
         self.setWindowTitle("Information Dashboard Project")
+        central_widget.setStyleSheet("background-color: #d0d4d6;")
 
         label = QLabel("Daily Information Dashboard", self)
         divider = QFrame()
