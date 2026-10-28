@@ -120,8 +120,17 @@ class Weather(QWidget):
         self.setLayout(vbox)
 
     def get_weather(self):
+        blank_space = self.city_input.text().strip()
+        
+        if not blank_space:
+            self.temperature_label.setText("Please enter a City name to check the weather.")
+            self.description_label.clear()
+            self.pressure_label.clear()
+            self.humidity_label.clear()
+            self.visibility_label.clear()
+            return
 
-        city = self.city_input.text()
+        city = blank_space
         url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key_weather}"
 
         try:
@@ -210,6 +219,8 @@ class News(QWidget):
         self.news_results_layout.addWidget(self.news_status_label)
         self.news_scroll = QScrollArea()
         self.news_scroll.setWidgetResizable(True)
+        self.news_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.news_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.news_scroll.setWidget(self.news_results_widget)
 
         label_news.setObjectName("NewsTitle")
@@ -233,6 +244,7 @@ class News(QWidget):
                 font-style: italic;
             }
             QLabel#NewsArticleTitle{
+                font-family: Trebuchet MS;
                 font-size: 27px;
             }
             QLabel#NewsArticleDescription{
@@ -250,8 +262,14 @@ class News(QWidget):
         self.setLayout(self.news_layout)
         
     def get_news(self):
+        blank_space = self.search_news_input.text().strip()
 
-        search = self.search_news_input.text()
+        if not blank_space:
+            self.clear_article_results()
+            self.news_status_label.setText("Please enter words to search for news.")
+            return
+
+        search = blank_space
 
         try:
             response = requests.get(
@@ -277,7 +295,7 @@ class News(QWidget):
                 case 403:
                     self.display_error("Forbidden:\nAccess is denied")
                 case 404:
-                    self.display_error("Not found:\nCity not found")
+                    self.display_error("Not found:\nNews was not found")
                 case 500:
                     self.display_error("Internal Server Error:\nPlease try again later")
                 case 502:
@@ -305,15 +323,15 @@ class News(QWidget):
 
     def display_news(self, data):
         self.clear_article_results()
-        self.articles = data.get("articles", [])
+        articles = data.get("articles", [])
 
-        if not self.articles:
+        if not articles:
             self.news_status_label.setText("No articles found.")
             return
 
         self.news_status_label.clear()
         
-        for article in self.articles:
+        for article in articles:
             news_article = QWidget()
             article_layout = QVBoxLayout()
 
