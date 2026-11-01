@@ -175,6 +175,9 @@ class Weather(QWidget):
         self.temperature_label.setStyleSheet("font-size: 20px;")
         self.temperature_label.setText(message)
         self.description_label.clear()
+        self.pressure_label.clear()
+        self.humidity_label.clear()
+        self.visibility_label.clear()
 
     def display_weather(self, data):
         self.temperature_label.setStyleSheet("font-size: 65px;")
