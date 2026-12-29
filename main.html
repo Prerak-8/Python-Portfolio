@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prerak-8 / Python-Portfolio</title>
+  <meta name="description" content="A collection of Python projects built to practise programming fundamentals and apply them in practical applications." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            cream: '#FDFBF7',
+            borderSoft: '#ECE6DF',
+            ink: '#2D2A26',
+            inkMuted: '#6E6861',
+            mintBg: '#E1F2EB',
+            mintInk: '#3D7A64',
+            lavenderBg: '#E8E3F5',
+            lavenderInk: '#6B5B95',
+            peachBg: '#FCECE4',
+            peachInk: '#B06A4A',
+            skyBg: '#E4F0FA',
+            skyInk: '#467294',
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(45, 42, 38, 0.04), 0 1px 3px rgba(45, 42, 38, 0.02)',
+            softHover: '0 12px 28px -6px rgba(45, 42, 38, 0.08), 0 4px 10px -2px rgba(45, 42, 38, 0.03)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .accordion-content[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-lavenderBg selection:text-lavenderInk">
+
+  <!-- Sticky Minimal Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-borderSoft">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2 text-sm sm:text-base font-semibold tracking-tight text-ink hover:opacity-80 transition-opacity">
+        <span class="w-2.5 h-2.5 rounded-full bg-mintInk/70 inline-block"></span>
+        <span>Prerak-8</span>
+        <span class="text-inkMuted font-normal">/</span>
+        <span>Python-Portfolio</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-inkMuted">
+        <a href="#projects" class="hover:text-ink transition-colors">Projects</a>
+        <a href="#stack" class="hover:text-ink transition-colors">Stack</a>
+        <a href="#structure" class="hover:text-ink transition-colors">Structure</a>
+        <a href="#setup" class="hover:text-ink transition-colors">Setup</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        class="md:hidden p-2 rounded-xl border border-borderSoft bg-white text-ink hover:bg-cream transition-colors"
+      >
+        <svg id="iconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="md:hidden hidden border-t border-borderSoft bg-white/95 backdrop-blur-md">
+      <nav aria-label="Mobile navigation" class="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm font-medium text-inkMuted">
+        <a href="#projects" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-cream hover:text-ink transition-colors">Projects</a>
+        <a href="#stack" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-cream hover:text-ink transition-colors">Stack</a>
+        <a href="#structure" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-cream hover:text-ink transition-colors">Structure</a>
+        <a href="#setup" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-cream hover:text-ink transition-colors">Setup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="pt-12 pb-12 sm:pt-20 sm:pb-16 text-center max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-skyBg text-skyInk text-xs font-semibold tracking-wide mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-skyInk"></span>
+        <span>Python 3.10+ &middot; 100% Python</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+        Python Portfolio
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-inkMuted leading-relaxed">
+        A collection of Python projects built to practise programming fundamentals and apply them in practical applications&mdash;from CLI tools to a PyQt5 desktop GUI.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href="#projects"
+          class="w-full sm:w-auto px-6 py-3 rounded-full bg-ink text-cream text-sm font-semibold shadow-soft hover:opacity-90 transition-all"
+        >
+          Explore Projects
+        </a>
+        <a
+          href="#setup"
+          class="w-full sm:w-auto px-6 py-3 rounded-full bg-white text-ink border border-borderSoft text-sm font-semibold hover:bg-skyBg/50 transition-all"
+        >
+          View Setup Guide
+        </a>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects" class="py-10 sm:py-14 border-t border-borderSoft">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Projects</h2>
+          <p class="mt-1 text-sm text-inkMuted">Three independent projects organised in their own folders.</p>
+        </div>
+
+        <!-- Subtle Category Filter -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-cream transition-all">All</button>
+          <button data-filter="cli" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-inkMuted border border-borderSoft hover:text-ink transition-all">CLI Apps</button>
+          <button data-filter="gui" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-inkMuted border border-borderSoft hover:text-ink transition-all">Desktop GUI</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+
+        <!-- Card 1: Personal Expense Tracker (Pastel Mint) -->
+        <article
+          data-type="cli"
+          class="project-card bg-white rounded-3xl border border-borderSoft p-6 shadow-soft hover:shadow-softHover hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
+        >
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-mintBg text-mintInk text-xs font-semibold">
+              CLI Application
+            </span>
+            <span class="text-xs font-mono text-inkMuted">01</span>
+          </div>
+
+          <h3 class="text-lg font-bold text-ink leading-snug">
+            Personal Expense Tracker
+          </h3>
+
+          <p class="mt-2 text-sm text-inkMuted leading-relaxed">
+            A command-line application for recording income and tracking expenses with persistent storage.
+          </p>
+
+          <!-- Key Concepts -->
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-mintBg/60 text-mintInk text-[11px] font-medium">functions</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-mintBg/60 text-mintInk text-[11px] font-medium">loops</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-mintBg/60 text-mintInk text-[11px] font-medium">conditionals</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-mintBg/60 text-mintInk text-[11px] font-medium">JSON</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-mintBg/60 text-mintInk text-[11px] font-medium">CSV</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-mintBg/60 text-mintInk text-[11px] font-medium">input validation</span>
+          </div>
+
+          <!-- Accordion Toggle -->
+          <button
+            type="button"
+            aria-expanded="false"
+            class="accordion-btn mt-5 pt-4 border-t border-borderSoft w-full flex items-center justify-between text-xs font-semibold text-mintInk hover:opacity-80 transition-opacity"
+          >
+            <span class="label-text">View Features</span>
+            <svg class="chevron w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div class="accordion-content" data-open="false">
+            <div class="accordion-inner">
+              <ul class="mt-3 space-y-2 text-xs text-inkMuted leading-relaxed list-disc pl-4 marker:text-mintInk">
+                <li>Add or update a salary amount.</li>
+                <li>Predefined categories: Travel, Food, Rent, Shopping, Health, Fitness, and Bills.</li>
+                <li>Create custom expense categories.</li>
+                <li>Calculate remaining balance after expenses.</li>
+                <li>Search for expenses by category and delete selected records.</li>
+                <li>Export salary and expense details to a CSV file.</li>
+                <li>Store tracker data locally in JSON format.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Python Quiz (Pastel Lavender) -->
+        <article
+          data-type="cli"
+          class="project-card bg-white rounded-3xl border border-borderSoft p-6 shadow-soft hover:shadow-softHover hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
+        >
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-lavenderBg text-lavenderInk text-xs font-semibold">
+              CLI Game
+            </span>
+            <span class="text-xs font-mono text-inkMuted">02</span>
+          </div>
+
+          <h3 class="text-lg font-bold text-ink leading-snug">
+            Python Quiz
+          </h3>
+
+          <p class="mt-2 text-sm text-inkMuted leading-relaxed">
+            Multiple-choice quiz with Normal Mode and Game Mode across 10 categories with randomized order.
+          </p>
+
+          <!-- Key Concepts -->
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-lavenderBg/60 text-lavenderInk text-[11px] font-medium">randomization</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-lavenderBg/60 text-lavenderInk text-[11px] font-medium">dictionaries</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-lavenderBg/60 text-lavenderInk text-[11px] font-medium">JSON</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-lavenderBg/60 text-lavenderInk text-[11px] font-medium">time measurement</span>
+          </div>
+
+          <!-- Accordion Toggle -->
+          <button
+            type="button"
+            aria-expanded="false"
+            class="accordion-btn mt-5 pt-4 border-t border-borderSoft w-full flex items-center justify-between text-xs font-semibold text-lavenderInk hover:opacity-80 transition-opacity"
+          >
+            <span class="label-text">View Features</span>
+            <svg class="chevron w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div class="accordion-content" data-open="false">
+            <div class="accordion-inner">
+              <ul class="mt-3 space-y-2 text-xs text-inkMuted leading-relaxed list-disc pl-4 marker:text-lavenderInk">
+                <li>10 categories: General Knowledge, Film, TV, Video Games, Geography, Vehicles, Celebrities, Anime &amp; Manga, Cartoons &amp; Animation, and Mythology.</li>
+                <li>Randomized questions and shuffled answer options.</li>
+                <li>4 Game Mode difficulties: Easy, Medium, Hard, and Nightmare.</li>
+                <li>Distinct lives and time limits per difficulty level.</li>
+                <li>3-correct-answer streak activates a difficulty-based bonus.</li>
+                <li>Questions stored in JSON and sourced from The Trivia API.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Information Dashboard (Pastel Peach) -->
+        <article
+          data-type="gui"
+          class="project-card bg-white rounded-3xl border border-borderSoft p-6 shadow-soft hover:shadow-softHover hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
+        >
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-peachBg text-peachInk text-xs font-semibold">
+              PyQt5 Desktop GUI
+            </span>
+            <span class="text-xs font-mono text-inkMuted">03</span>
+          </div>
+
+          <h3 class="text-lg font-bold text-ink leading-snug">
+            Information Dashboard
+          </h3>
+
+          <p class="mt-2 text-sm text-inkMuted leading-relaxed">
+            Desktop application combining OpenWeatherMap weather lookup and GNews article searching in one interface.
+          </p>
+
+          <!-- Key Concepts -->
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-peachBg/60 text-peachInk text-[11px] font-medium">OOP</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-peachBg/60 text-peachInk text-[11px] font-medium">PyQt5</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-peachBg/60 text-peachInk text-[11px] font-medium">REST APIs</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-peachBg/60 text-peachInk text-[11px] font-medium">python-dotenv</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-peachBg/60 text-peachInk text-[11px] font-medium">exception handling</span>
+          </div>
+
+          <!-- Accordion Toggle -->
+          <button
+            type="button"
+            aria-expanded="false"
+            class="accordion-btn mt-5 pt-4 border-t border-borderSoft w-full flex items-center justify-between text-xs font-semibold text-peachInk hover:opacity-80 transition-opacity"
+          >
+            <span class="label-text">View Features</span>
+            <svg class="chevron w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div class="accordion-content" data-open="false">
+            <div class="accordion-inner">
+              <ul class="mt-3 space-y-2 text-xs text-inkMuted leading-relaxed list-disc pl-4 marker:text-peachInk">
+                <li>Current weather by city: temp (&deg;C), description, pressure, humidity, and visibility.</li>
+                <li>GNews keyword search displaying up to 4 English articles with title, publisher, description, and source link.</li>
+                <li>Open article links directly in the default web browser.</li>
+                <li>Scrollable news results area that clears on new searches or errors.</li>
+                <li>Input validation, API/network error handling, and <code>.env</code> key loading.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technologies & Modules -->
+    <section id="stack" class="py-10 sm:py-14 border-t border-borderSoft">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Technologies &amp; Modules</h2>
+        <p class="mt-1 text-sm text-inkMuted">Built with Python 3.10+ and the following standard library and third-party modules.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-skyBg text-skyInk font-mono text-xs font-medium">Python 3.10+</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Core language used across all projects, including match-case syntax.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-mintBg text-mintInk font-mono text-xs font-medium">json</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Reads and writes structured project data for expenses and quizzes.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-mintBg text-mintInk font-mono text-xs font-medium">csv</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Exports salary and expense records in CSV format.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-lavenderBg text-lavenderInk font-mono text-xs font-medium">random</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Shuffles quiz questions and multiple-choice answer options.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-lavenderBg text-lavenderInk font-mono text-xs font-medium">string</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Provides letters for multiple-choice answer labels.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-lavenderBg text-lavenderInk font-mono text-xs font-medium">time</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Measures player answer duration in Quiz Game Mode.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-peachBg text-peachInk font-mono text-xs font-medium">PyQt5</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Builds the Information Dashboard desktop graphical interface.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-peachBg text-peachInk font-mono text-xs font-medium">requests</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Sends HTTP requests to the weather and news REST APIs.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 shadow-soft">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-peachBg text-peachInk font-mono text-xs font-medium">python-dotenv</span>
+          <p class="mt-2 text-xs text-inkMuted leading-relaxed">Loads secret API keys securely from a local <code>.env</code> file.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repository Structure -->
+    <section id="structure" class="py-10 sm:py-14 border-t border-borderSoft">
+      <div class="mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Repository Structure</h2>
+        <p class="mt-1 text-sm text-inkMuted">Each project lives in its own folder with dedicated documentation.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-borderSoft p-5 sm:p-7 shadow-soft overflow-x-auto">
+        <pre class="font-mono text-xs sm:text-sm text-ink leading-7 whitespace-pre">Python-Portfolio/
+├── <span class="text-peachInk font-medium">Information_dashboard/</span>
+│   ├── information_dashboard.py
+│   ├── requirements.txt
+│   ├── .env                  <span class="text-inkMuted"># Local API keys; do not commit</span>
+│   └── README.md
+│
+├── <span class="text-mintInk font-medium">Personal_Expense_Tracker/</span>
+│   └── ...                   <span class="text-inkMuted"># Expense Tracker source and data files</span>
+│
+├── <span class="text-lavenderInk font-medium">Quiz/</span>
+│   └── ...                   <span class="text-inkMuted"># Quiz source, JSON data, and documentation</span>
+│
+├── .gitignore
+└── README.md                 <span class="text-inkMuted"># Portfolio overview</span></pre>
+      </div>
+    </section>
+
+    <!-- Getting Started / Setup -->
+    <section id="setup" class="py-10 sm:py-14 border-t border-borderSoft">
+      <div class="mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Getting Started</h2>
+        <p class="mt-2 text-sm text-inkMuted max-w-2xl leading-relaxed">
+          Each project is independent and has its own requirements. Open the relevant folder and follow its README. Please ensure you use <strong class="text-ink font-semibold">Python 3.10 or newer</strong> (required for <code class="font-mono text-xs bg-skyBg/70 text-skyInk px-1.5 py-0.5 rounded">match-case</code> syntax).
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-borderSoft p-5 sm:p-6 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-borderSoft">
+          <div>
+            <h3 class="text-sm font-bold text-ink">Information Dashboard &mdash; Environment Variables</h3>
+            <p class="text-xs text-inkMuted mt-0.5">
+              Create <code class="font-mono text-[11px] bg-cream px-1.5 py-0.5 rounded border border-borderSoft">Information_dashboard/.env</code> and add your API keys:
+            </p>
+          </div>
+          <button
+            id="copyEnvBtn"
+            type="button"
+            class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peachBg text-peachInk text-xs font-semibold hover:opacity-85 transition-opacity"
+          >
+            <svg id="copyIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+            <span id="copyBtnText">Copy</span>
+          </button>
+        </div>
+
+        <pre id="envSnippet" class="mt-4 p-4 rounded-2xl bg-cream border border-borderSoft font-mono text-xs sm:text-sm text-ink overflow-x-auto leading-relaxed">OPENWEATHER_API_KEY=your_openweathermap_api_key
+GNEWS_API_KEY=your_gnews_api_key</pre>
+
+        <p class="mt-3 text-xs text-inkMuted">
+          Never commit or publish your <code class="font-mono text-[11px]">.env</code> file. Make sure it remains listed in <code class="font-mono text-[11px]">.gitignore</code>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-borderSoft mt-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-inkMuted">
+      <p>Built by Prerak-8 &middot; Python-Portfolio &middot; Updated 2026</p>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1 font-semibold text-ink hover:opacity-70 transition-opacity"
+      >
+        <span>Back to top</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile navigation drawer toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileDrawer.classList.contains('hidden');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        mobileDrawer.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        menuToggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Project category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-ink', 'text-cream');
+          b.classList.add('bg-white', 'text-inkMuted', 'border', 'border-borderSoft');
+        });
+        btn.classList.add('bg-ink', 'text-cream');
+        btn.classList.remove('bg-white', 'text-inkMuted', 'border', 'border-borderSoft');
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.type === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Expandable feature accordions
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const chevron = btn.querySelector('.chevron');
+        const label = btn.querySelector('.label-text');
+        const isOpen = content.getAttribute('data-open') === 'true';
+
+        content.setAttribute('data-open', String(!isOpen));
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        chevron.style.transform = !isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        label.textContent = !isOpen ? 'Hide Features' : 'View Features';
+      });
+    });
+
+    // Copy .env snippet to clipboard (iFrame-safe using execCommand fallback)
+    const copyEnvBtn = document.getElementById('copyEnvBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const envSnippet = document.getElementById('envSnippet');
+
+    copyEnvBtn.addEventListener('click', () => {
+      const text = envSnippet.textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand('copy');
+        copyBtnText.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy';
+        }, 2000);
+      } catch (err) {
+        copyBtnText.textContent = 'Press Ctrl+C';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy';
+        }, 2000);
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    });
+  </script>
+</body>
+</html>
